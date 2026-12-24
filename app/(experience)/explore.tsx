@@ -12,7 +12,14 @@ import {
   ChevronRight,
 } from "lucide-react";
 import LabBrand from "../lab-brand";
-import { program, stamp, ars, type Mode, type EventItem } from "./program";
+import {
+  filterLabel,
+  program,
+  stamp,
+  ars,
+  type Mode,
+  type EventItem,
+} from "./program";
 import { Art, Dialog, useLanguage } from "./shared";
 import { FilterBar, initial, refine, type Filters } from "./filters";
 import { Spotlight, type OpenEvent } from "./spotlight";
@@ -30,7 +37,7 @@ export default function Explore({
   today: string;
 }) {
   const [filters, setFilters] = useState(initial);
-  const { t, control } = useLanguage(() => setFilters(initial));
+  const { t, control } = useLanguage();
   const [selected, setSelected] = useState<EventItem>();
   const [account, setAccount] = useState(false);
   const results = useRef<HTMLDivElement>(null);
@@ -41,7 +48,7 @@ export default function Explore({
   const discovery = mode === "e2";
   // Keep the opening feature out of the first grid slot, even after filtering.
   const catalog = discovery ? items : [...items.slice(1), items[0]];
-  const matches = refine(catalog, filters, t);
+  const matches = refine(catalog, filters);
   const ordered = discovery
     ? matches.toSorted((a, b) =>
         (a.dates[0] + a.time).localeCompare(b.dates[0] + b.time),
@@ -130,9 +137,9 @@ export default function Explore({
   };
   const moments = [
     ["", Layers],
-    [t("Mañana", "Morning"), Sunrise],
-    [t("Tarde", "Afternoon"), Sun],
-    [t("Noche", "Night"), Moon],
+    ["Mañana", Sunrise],
+    ["Tarde", Sun],
+    ["Noche", Moon],
   ] as const;
   const title = discovery
     ? t("¿Cuándo salís?", "When are you going out?")
@@ -179,8 +186,8 @@ export default function Explore({
                 onClick={() => update({ moment })}
               >
                 <Icon size={18} />
-                {moment || t("Todo", "All")}
-                <small>{refine(items, { ...filters, moment }, t).length}</small>
+                {filterLabel(moment, t) || t("Todo", "All")}
+                <small>{refine(items, { ...filters, moment }).length}</small>
               </button>
             ))}
           </div>

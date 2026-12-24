@@ -21,7 +21,7 @@ function preference() {
     return false;
   }
 }
-export function useLanguage(onChange?: () => void) {
+export function useLanguage() {
   const saved = useSyncExternalStore(subscribe, preference, () => false);
   const [override, setOverride] = useState<boolean>();
   const english = override ?? saved;
@@ -31,7 +31,6 @@ export function useLanguage(onChange?: () => void) {
       className="language"
       aria-label={t("Cambiar a inglés", "Switch to Spanish")}
       onClick={() => {
-        onChange?.();
         setOverride(!english);
         try {
           localStorage.setItem("lab-language", english ? "es" : "en");

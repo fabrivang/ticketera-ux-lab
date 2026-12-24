@@ -7,7 +7,13 @@ import {
   Ticket,
   X,
 } from "lucide-react";
-import { windows, stamp, type Translate, type EventItem } from "./program";
+import {
+  filterLabel,
+  windows,
+  stamp,
+  type Translate,
+  type EventItem,
+} from "./program";
 export const initial = {
   query: "",
   category: "",
@@ -18,7 +24,7 @@ export const initial = {
   moment: "",
 };
 export type Filters = typeof initial;
-export function refine(items: EventItem[], filters: Filters, t: Translate) {
+export function refine(items: EventItem[], filters: Filters) {
   const { query, category, city, status, from, to, moment } = filters;
   const normalize = (value: string) =>
     value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().trim();
@@ -32,19 +38,14 @@ export function refine(items: EventItem[], filters: Filters, t: Translate) {
       item.city,
     ].join(" ");
     if (
-      (category && item.category !== category) ||
+      (category && item.categoryKey !== category) ||
       (city && item.city !== city) ||
-      (status && item.status !== status) ||
+      (status && item.statusKey !== status) ||
       !normalize(searchable).includes(normalize(query))
     )
       return [];
     const hour = parseInt(item.time);
-    const period =
-      hour < 12
-        ? t("Mañana", "Morning")
-        : hour < 19
-          ? t("Tarde", "Afternoon")
-          : t("Noche", "Night");
+    const period = hour < 12 ? "Mañana" : hour < 19 ? "Tarde" : "Noche";
     if (moment && period !== moment) return [];
     const dates = item.dates.filter(
       (day) => (!from || day >= from) && (!to || day <= to),
@@ -160,17 +161,25 @@ export function FilterBar({
                   </button>
                 </>
               ) : (
-                Array.from(new Set(items.map((item) => item[key]))).map(
-                  (option) => (
-                    <button
-                      key={option}
-                      aria-pressed={value[key] === option}
-                      onClick={() => finish({ [key]: option })}
-                    >
-                      {option}
-                    </button>
+                Array.from(
+                  new Set(
+                    items.map((item) =>
+                      key === "city"
+                        ? item.city
+                        : item[
+                            key === "category" ? "categoryKey" : "statusKey"
+                          ],
+                    ),
                   ),
-                )
+                ).map((option) => (
+                  <button
+                    key={filterLabel(option, t)}
+                    aria-pressed={value[key] === option}
+                    onClick={() => finish({ [key]: option })}
+                  >
+                    {filterLabel(option, t)}
+                  </button>
+                ))
               )}
             </div>
           </div>
@@ -183,7 +192,9 @@ export function FilterBar({
             const label = dates
               ? (shortcuts.find((r) => r.from === v && r.to === value.to)
                   ?.label ?? stamp(v, t) + " – " + stamp(value.to, t))
-              : v;
+              : ["category", "status", "moment"].includes(key)
+                ? filterLabel(v, t)
+                : v;
             return (
               <button
                 className="pill"

@@ -44,7 +44,7 @@ export function windows(today: string, t: Translate) {
   ];
 }
 export function program(today: string, t: Translate) {
-  const available = t("Disponible", "Available");
+  const available = "Disponible";
   const defaults = {
     status: available,
     city: "Córdoba",
@@ -60,7 +60,7 @@ export function program(today: string, t: Translate) {
       offset: 2,
       artist: "Luz del Sur",
       producer: "Orilla Producciones",
-      category: t("Música", "Music"),
+      category: "Música",
       sponsored: true,
     },
     {
@@ -71,7 +71,7 @@ export function program(today: string, t: Translate) {
       offset: 0,
       producer: "Nudo",
       artist: "Kora + Nilo + Uma",
-      category: t("Fiesta", "Party"),
+      category: "Fiesta",
       condition: t("Mayores de 18 años", "Ages 18+"),
     },
     {
@@ -85,7 +85,7 @@ export function program(today: string, t: Translate) {
       producer: "Compañía Sur",
       artist: "Inés Lagos",
       price: 18500,
-      category: t("Teatro", "Theatre"),
+      category: "Teatro",
       time: "20:30",
     },
     {
@@ -95,7 +95,7 @@ export function program(today: string, t: Translate) {
       offset: 6,
       producer: "Kilómetro Uno",
       artist: "Club Sur",
-      category: t("Deporte", "Sports"),
+      category: "Deporte",
       city: "Rosario",
     },
     {
@@ -109,7 +109,7 @@ export function program(today: string, t: Translate) {
       area: "Güemes",
       price: 9000,
       time: "17:00",
-      category: t("Taller", "Workshop"),
+      category: "Taller",
       condition: t("Materiales incluidos", "Materials included"),
     },
     {
@@ -118,8 +118,8 @@ export function program(today: string, t: Translate) {
       offset: 12,
       producer: "Mesa Abierta",
       artist: "Simón Cruz",
-      category: t("Gastronomía", "Food"),
-      status: t("Próxima venta", "Coming soon"),
+      category: "Gastronomía",
+      status: "Próxima venta",
     },
     {
       ...defaults,
@@ -127,8 +127,8 @@ export function program(today: string, t: Translate) {
       offset: 8,
       producer: "Plano Secuencia",
       artist: "Muestra Sur",
-      category: t("Cine", "Cinema"),
-      status: t("Agotado", "Sold out"),
+      category: "Cine",
+      status: "Agotado",
     },
     {
       ...defaults,
@@ -142,8 +142,8 @@ export function program(today: string, t: Translate) {
       artist: "Emma Lago",
       time: "10:00",
       price: 28000,
-      category: t("Conferencia", "Conference"),
-      status: t("Privado", "Private"),
+      category: "Conferencia",
+      status: "Privado",
       condition: t("Solo con invitación", "Invitation only"),
     },
     {
@@ -158,11 +158,15 @@ export function program(today: string, t: Translate) {
       artist: "Isla Clara",
       time: "18:00",
       price: 36000,
-      category: t("Festival", "Festival"),
+      category: "Festival",
     },
   ];
   return shows.map((show) => ({
     ...show,
+    categoryKey: show.category,
+    statusKey: show.status,
+    category: filterLabel(show.category, t),
+    status: filterLabel(show.status, t),
     canBuy: show.status === available,
     dates: [show.offset, ...(show.extra ? [show.extra] : [])].map((n) =>
       plus(today, n),
@@ -170,3 +174,25 @@ export function program(today: string, t: Translate) {
   }));
 }
 export type EventItem = ReturnType<typeof program>[number];
+
+const englishLabels: Record<string, string> = {
+  Disponible: "Available",
+  Música: "Music",
+  Fiesta: "Party",
+  Teatro: "Theatre",
+  Deporte: "Sports",
+  Taller: "Workshop",
+  Gastronomía: "Food",
+  "Próxima venta": "Coming soon",
+  Cine: "Cinema",
+  Agotado: "Sold out",
+  Conferencia: "Conference",
+  Privado: "Private",
+  Festival: "Festival",
+  Mañana: "Morning",
+  Tarde: "Afternoon",
+  Noche: "Night",
+};
+export function filterLabel(key: string, t: Translate) {
+  return t(key, englishLabels[key] ?? key);
+}

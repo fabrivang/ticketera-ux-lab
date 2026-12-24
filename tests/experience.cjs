@@ -114,6 +114,16 @@ async function run(browser, mode, width, reducedMotion) {
         .getByText(value, { exact: true })
         .click();
     }
+    if (width === 390 && reducedMotion === "no-preference") {
+      const other = await context.newPage();
+      await other.goto(base + "/organizadores", { waitUntil: "networkidle" });
+      await other.locator(".language").click();
+      await page.locator(".chips").getByText("Theatre").waitFor();
+      assert.equal(await cards.count(), 1);
+      await other.locator(".language").click();
+      await page.locator(".chips").getByText("Teatro").waitFor();
+      await other.close();
+    }
     for (const query of [
       "ines lagos",
       "teatro del aire",
