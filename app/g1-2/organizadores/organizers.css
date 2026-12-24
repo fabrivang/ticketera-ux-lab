@@ -1,0 +1,186 @@
+.po header {
+  border-bottom: 1px solid var(--border);
+}
+.po-return,
+.po .language {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+}
+.po .language {
+  justify-self: end;
+}
+.po-hero {
+  display: grid;
+  grid-template-columns: 1fr minmax(410px, 43%);
+  gap: 6%;
+  align-items: center;
+  padding-block: clamp(36px, 5vw, 84px);
+}
+.po-intro p:first-child,
+.po-ticket h2 {
+  font-weight: 650;
+  font-size: 15px;
+}
+.po-intro h1 {
+  margin: 18px 0 22px;
+  font-size: clamp(48px, 5.6vw, 86px);
+  line-height: 1;
+  letter-spacing: -0.065em;
+  font-weight: 650;
+  text-wrap: balance;
+}
+.po-intro p:last-child {
+  font-size: clamp(17px, 1.5vw, 22px);
+  max-width: 44ch;
+  text-wrap: pretty;
+  color: var(--sub);
+}
+.po-ticket {
+  --inset: clamp(22px, 2.3vw, 36px);
+  border: 1px solid var(--border);
+  border-radius: var(--curve);
+  padding: var(--inset);
+  box-shadow: 0 14px 44px #1219220d;
+}
+.po-ticket h2 {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.po-ticket h2:before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--action);
+}
+.po-show {
+  display: grid;
+  grid-template-columns: clamp(78px, 8vw, 124px) 1fr;
+  align-items: center;
+  gap: var(--inset);
+  margin-block: 22px;
+}
+.po-show .artwork {
+  aspect-ratio: 2/3;
+  border-radius: 10px;
+}
+.po-show .artwork img {
+  object-fit: contain;
+}
+.po-show h3 {
+  font-size: clamp(22px, 2vw, 32px);
+  font-weight: 650;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  margin: 7px 0 12px;
+}
+.po-show p,
+.po-ticket .totalBar p,
+.po-benefits p {
+  color: var(--sub);
+}
+.po-ticket .totalBar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 22px var(--inset) 18px;
+  margin: 0 calc(-1 * var(--inset));
+}
+.po-metrics {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  font-size: 14px;
+}
+.po-ticket progress {
+  width: 100%;
+  height: 6px;
+  overflow: hidden;
+  border: none;
+  border-radius: 8px;
+  background: var(--border);
+  accent-color: var(--tone);
+}
+.po-ticket progress::-webkit-progress-bar {
+  background: var(--border);
+}
+.po-ticket progress::-webkit-progress-value {
+  background: var(--tone);
+}
+.po-ticket .totalBar p {
+  min-height: 3em;
+}
+.po-ticket .primary {
+  width: 100%;
+  justify-content: space-between;
+}
+.po-benefits {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6%;
+  border-top: 1px solid var(--border);
+  padding-top: 36px;
+}
+.po-benefits h2 {
+  font-size: clamp(21px, 1.8vw, 28px);
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+  margin: 14px 0 10px;
+}
+@media (max-width: 900px) {
+  .po-hero,
+  .po-benefits {
+    max-width: 600px;
+    margin-inline: auto;
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .po-hero {
+    padding-block: 30px;
+  }
+  .po-intro h1 {
+    font-size: clamp(35px, 9.8vw, 54px);
+    margin: 12px 0;
+  }
+  .po-intro p:last-child {
+    font-size: 16px;
+  }
+  .po-ticket {
+    --inset: 16px;
+  }
+  .po-ticket h2,
+  .po-show p,
+  .po-metrics {
+    font-size: 13px;
+  }
+  .po-show {
+    margin-block: 14px;
+    grid-template-columns: 24% 1fr;
+  }
+  .po-show h3 {
+    font-size: 19px;
+    margin: 5px 0;
+  }
+  .po-ticket .totalBar {
+    padding-block: 16px;
+    font-size: 14px;
+  }
+  .po-ticket .totalBar p {
+    min-height: 4.5em;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .po-ticket .totalBar p {
+    animation: pr-in 180ms var(--ease);
+  }
+  .po-ticket .primary svg {
+    transition: transform 160ms var(--ease);
+  }
+  .po-ticket .primary:hover svg {
+    transform: translateX(3px);
+  }
+}
