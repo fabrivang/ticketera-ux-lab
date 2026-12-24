@@ -28,6 +28,24 @@ export default function Home() {
           Para organizadores · Ver demo simulada <ArrowUpRight />
         </Link>
       </div>
+      <nav className="motionOptions" aria-label="Comparar movimiento en E3">
+        {[
+          "Cinematográfica y editorial",
+          "Fluida y conectada",
+          "Inmersiva controlada",
+        ].map((name, index) => (
+          <Link
+            key={name}
+            prefetch={false}
+            className={"option m" + (index + 1)}
+            href={"/motion/m" + (index + 1)}
+          >
+            <b>M{index + 1}</b>
+            {name}
+            <ArrowUpRight size={18} />
+          </Link>
+        ))}
+      </nav>
       <div className="options newOptions">
         {[
           {

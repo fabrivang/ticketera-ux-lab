@@ -1,0 +1,377 @@
+/* One composition. Profiles change timing and spatial response only. */
+[data-motion] {
+  --glide: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --scene-time: 480ms;
+  --entry: lift;
+  --pace: 270ms;
+}
+[data-motion="m2"] {
+  --scene-time: 360ms;
+  --pace: 220ms;
+  --entry: slideIn;
+}
+[data-motion="m3"] {
+  --scene-time: 440ms;
+  --pace: 300ms;
+  --entry: unfold;
+  --glide: cubic-bezier(0.22, 0.68, 0.22, 1);
+}
+.experience[data-motion] header {
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+[data-motion] .searchLab {
+  border-radius: 28px;
+}
+[data-motion] .userButton {
+  font-weight: 650;
+}
+.e3[data-motion] .spotlight {
+  grid-template-columns: 62% minmax(0, 1fr);
+  column-gap: 3%;
+  margin-block: 26px 34px;
+}
+.e3[data-motion] .scenes {
+  container-type: size;
+  height: clamp(302px, 33vw, 410px);
+  min-height: 0;
+  align-self: center;
+}
+/* Anchor each neighbour by its outside edge, regardless of poster width. */
+.e3[data-motion] .scene {
+  top: 50%;
+  width: min(81cqw, 150cqh);
+  height: auto;
+  aspect-ratio: 3/2;
+  transform: translate(-50%, -50%)
+    translateX(calc(var(--offset) * (49cqw - 35%))) scale(0.69);
+  opacity: 0.48;
+  transition:
+    transform var(--scene-time) var(--glide),
+    opacity var(--scene-time) ease;
+}
+.e3[data-motion] .scene:has(.vertical, [data-format="portrait"]) {
+  width: min(64cqw, 71cqh);
+  aspect-ratio: 5/7;
+}
+.e3[data-motion] .scene:has([data-format="square"]) {
+  width: min(80cqw, 99cqh);
+  aspect-ratio: 1;
+}
+.e3[data-motion] .scene[data-current="true"] {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+}
+.e3[data-motion] .scene[aria-hidden="true"] {
+  opacity: 0;
+}
+.e3[data-motion] .sceneInfo h2 {
+  font-size: clamp(42px, 4.9vw, 72px);
+  letter-spacing: -0.06em;
+}
+.e3[data-motion] .sceneInfo h2.longName {
+  font-size: clamp(28px, 2.7vw, 40px);
+}
+.e3[data-motion] .sceneInfo p {
+  font-size: 15px;
+}
+.e3[data-motion] .sceneFacts {
+  font-size: 15px;
+}
+.e3[data-motion] .eyebrow {
+  font-size: 14px;
+  gap: 8px;
+}
+.e3[data-motion] .eyebrow span:last-child {
+  border-left: 1px solid var(--line);
+  padding-left: 14px;
+  margin-left: 4px;
+}
+.e3[data-motion] .stepping {
+  gap: 16px;
+}
+.e3[data-motion] .stepping > div button {
+  width: 32px;
+}
+.e3[data-motion] .moments {
+  padding-block: 24px 14px;
+}
+.e3[data-motion] .moments h1 {
+  letter-spacing: -0.045em;
+}
+.e3[data-motion] .itemInfo strong {
+  letter-spacing: -0.025em;
+}
+.e3[data-motion] .itemPrice {
+  gap: 5px;
+}
+.e3[data-motion] .orderScroll h2 {
+  letter-spacing: -0.04em;
+}
+.e3[data-motion] .totalBar {
+  border-color: #d4def9;
+}
+[data-motion] footer {
+  border-top: 1px solid var(--line);
+  line-height: 1.6;
+}
+[data-motion] footer nav {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+[data-motion] footer a {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  font-weight: 700;
+}
+[data-motion] footer :is(a:hover, [aria-current]) {
+  color: var(--accent);
+  background: var(--soft);
+}
+.promoters[data-motion] .pitch {
+  margin-top: 44px;
+}
+.promoters[data-motion] .pitch h1 {
+  font-size: clamp(42px, 4.25vw, 64px);
+  line-height: 1.04;
+}
+.promoters[data-motion] .steps {
+  margin-top: 52px;
+  gap: 28px;
+}
+.promoters[data-motion] .steps h2 {
+  letter-spacing: -0.035em;
+}
+.promoters[data-motion] .demoStats progress {
+  appearance: none;
+  display: block;
+  height: 8px;
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 12px 0 16px;
+}
+[data-motion] .demoStats progress::-webkit-progress-value {
+  background: var(--accent);
+}
+[data-motion] .demoStats progress::-webkit-progress-bar {
+  background: #d4def9;
+}
+@media (max-width: 900px) {
+  .e3[data-motion] .spotlight {
+    grid-template-columns: 54% minmax(0, 1fr);
+  }
+  .e3[data-motion] .sceneInfo h2 {
+    font-size: 36px;
+  }
+  .e3[data-motion] .stepping {
+    gap: 6px;
+  }
+}
+@media (max-width: 680px) {
+  .e3[data-motion] .spotlight {
+    margin-block: 12px 14px;
+  }
+  .e3[data-motion] .scenes {
+    height: clamp(167px, 51vw, 290px);
+  }
+  .e3[data-motion] .sceneInfo h2 {
+    font-size: clamp(26px, 7.3vw, 34px);
+  }
+  .e3[data-motion] .sceneInfo h2.longName {
+    font-size: 23px;
+  }
+  .e3[data-motion] .sceneInfo p,
+  .e3[data-motion] .sceneFacts {
+    font-size: 14px;
+  }
+  .e3[data-motion] .sceneFacts {
+    margin: 6px 0;
+  }
+  .e3[data-motion] .moments {
+    padding-block: 12px;
+  }
+  .e3[data-motion] .stepping {
+    margin-top: 6px;
+  }
+  .promoters[data-motion] .pitch {
+    margin-top: 24px;
+  }
+  .promoters[data-motion] .steps {
+    margin-top: 32px;
+    gap: 14px;
+  }
+}
+@keyframes lift {
+  from {
+    transform: translateY(10px);
+  }
+}
+@keyframes slideIn {
+  from {
+    transform: translateX(-9px);
+  }
+}
+@keyframes unfold {
+  from {
+    transform: perspective(800px) rotateX(-7deg) scale(0.98);
+  }
+}
+@keyframes develop {
+  from {
+    opacity: 0.45;
+  }
+}
+@keyframes focusFrame {
+  from {
+    transform: scale(1.045);
+  }
+}
+@keyframes openBar {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes fan {
+  from {
+    transform: perspective(700px) rotateY(-10deg) scale(0.96);
+  }
+}
+@keyframes confirmCount {
+  from {
+    transform: translateY(4px);
+    color: var(--accent);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has([data-motion])::view-transition {
+    pointer-events: none;
+  }
+  html:has([data-motion="m1"])::view-transition-group(lab-art) {
+    animation-duration: 320ms;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  html:has([data-motion="m2"])::view-transition-group(lab-art) {
+    animation-duration: 270ms;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  html:has([data-motion="m3"])::view-transition-group(lab-art) {
+    animation-duration: 300ms;
+    animation-timing-function: cubic-bezier(0.22, 0.68, 0.22, 1);
+  }
+  [data-motion] header,
+  [data-motion] .pitch > div {
+    animation: var(--entry) var(--pace) var(--glide);
+  }
+  [data-motion] .sceneInfo > div {
+    animation: var(--entry) var(--pace) var(--glide);
+  }
+  [data-motion="m1"] .sceneInfo > div {
+    animation: none;
+  }
+  [data-motion="m1"] .sceneInfo :is(.eyebrow, h2, .sceneFacts, p) {
+    animation: lift 320ms var(--glide) backwards;
+  }
+  [data-motion="m1"] .sceneInfo .sceneFacts {
+    animation-delay: 45ms;
+  }
+  [data-motion="m1"] .sceneInfo p {
+    animation-delay: 75ms;
+  }
+  [data-motion="m1"] .scene[data-current="true"] img[data-format="landscape"] {
+    animation: focusFrame 480ms var(--glide);
+  }
+  [data-motion] .showItem,
+  [data-motion] .zero,
+  [data-motion] .chips button,
+  [data-motion] .theatreDemo [role="status"] span {
+    animation: var(--entry) var(--pace) var(--glide);
+  }
+  [data-motion] .theatreDemo [role="status"] span {
+    display: block;
+  }
+  [data-motion] .artwork img[data-format] {
+    animation: develop 160ms ease-out;
+  }
+  [data-motion] .orderScroll h2,
+  [data-motion] .ticketCount,
+  [data-motion] .edit {
+    animation: var(--entry) var(--pace) var(--glide);
+  }
+  [data-motion] .orderScroll button[aria-pressed="true"],
+  [data-motion] .counter span,
+  [data-motion] .totalBar strong {
+    animation: confirmCount 160ms var(--glide);
+  }
+  [data-motion] .primary svg,
+  [data-motion] .showItem > svg,
+  [data-motion] .choice .pill svg:last-child {
+    transition: transform 160ms var(--glide);
+  }
+  [data-motion] .choice [aria-expanded="true"] svg:last-child {
+    transform: rotate(180deg);
+  }
+  .e3[data-motion] .scene {
+    translate: var(--drag, 0px) 0;
+    transition-property: transform, opacity, translate;
+  }
+  .e3[data-motion] .scenes[data-dragging] .scene {
+    transition: none;
+  }
+  [data-motion="m3"] .scene .artwork {
+    transition: transform 180ms var(--glide);
+  }
+  [data-motion="m3"] .scene[data-current="true"] .artwork {
+    transform: perspective(800px) rotateY(var(--turn, 0deg))
+      rotateZ(var(--fold, 0deg));
+  }
+  [data-motion="m3"] .scene[data-current="true"] {
+    overflow: visible;
+  }
+  [data-motion="m3"] .scene .artwork {
+    border-radius: inherit;
+  }
+  [data-motion="m3"] .scenes[data-dragging] .artwork {
+    transition: none;
+  }
+  [data-motion="m3"] .scene[data-current="true"] img {
+    animation: fan 440ms var(--glide);
+  }
+  [data-motion] .sales i {
+    transform-origin: bottom;
+    animation: openBar 340ms var(--glide) backwards;
+  }
+  [data-motion] .sales div:nth-child(n + 4) i {
+    animation-delay: 60ms;
+  }
+  [data-motion] .sampleTicket {
+    animation: var(--entry) var(--pace) var(--glide) 180ms backwards;
+  }
+  [data-motion] .scanner {
+    animation: var(--entry) var(--pace) var(--glide) 360ms backwards;
+  }
+  [data-motion] .demoStats progress::-webkit-progress-value {
+    transition: width 200ms ease-out;
+  }
+  [data-motion] .demoStats span {
+    animation: var(--entry) var(--pace) var(--glide);
+  }
+  @media (hover: hover) {
+    [data-motion] .primary:hover svg,
+    [data-motion] .showItem:hover > svg {
+      transform: translateX(3px);
+    }
+    [data-motion] .showItem:hover img {
+      transform: scale(1.025);
+    }
+    [data-motion="m3"] .showItem:hover .artwork {
+      transform: perspective(500px) rotateY(4deg);
+    }
+    [data-motion="m3"] .showItem .artwork {
+      transition: transform 180ms ease-out;
+    }
+  }
+}

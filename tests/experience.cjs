@@ -2,6 +2,7 @@ const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
 const base = process.env.LAB_URL || "http://localhost:3000";
 async function run(browser, mode, width, reducedMotion) {
+  const profile = mode.startsWith("m");
   const mobile = width <= 430;
   const context = await browser.newContext({
     viewport: { width, height: mobile ? (width === 320 ? 568 : 844) : 980 },
@@ -41,7 +42,7 @@ async function run(browser, mode, width, reducedMotion) {
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     );
-    if (mode === "e3") {
+    if (profile || mode === "e3") {
       const controls = await page
         .locator(".moments button")
         .first()
@@ -170,7 +171,7 @@ async function run(browser, mode, width, reducedMotion) {
     assert((await dialog.innerText()).includes(date));
     await button("Editar entradas").click();
     assert.equal(await alternate.getAttribute("aria-pressed"), "true");
-    if (mode === "e3") {
+    if (profile || mode === "e3") {
       const total = dialog.locator(".totalBar");
       assert.match(await total.innerText(), /37\.000/);
       assert(
@@ -224,7 +225,7 @@ async function run(browser, mode, width, reducedMotion) {
     await button("Cambiar a inglés").click();
     await page.reload({ waitUntil: "networkidle" });
     await page.getByText("For organizers").click();
-    if (mode === "e3") {
+    if (profile || mode === "e3") {
       await button("View simulated demo").click();
       await button("Publish second show").click();
       const stats = page.locator(".demoStats progress");
@@ -241,7 +242,7 @@ async function run(browser, mode, width, reducedMotion) {
     }
     await close();
     await page.getByText("Events", { exact: true }).click();
-    await page.waitForURL(base + "/" + mode);
+    await page.waitForURL(base + (profile ? "/motion/" : "/") + mode);
     assert.deepEqual(errors, []);
     console.log("PASS", mode, width, reducedMotion);
   } finally {
@@ -253,6 +254,12 @@ async function run(browser, mode, width, reducedMotion) {
     ? await chromium.connectOverCDP(process.env.CHROME_CDP)
     : await chromium.launch();
   try {
+    if (process.env.PROFILE) {
+      for (const width of [390, 1440, 320, 430])
+        for (const reduced of ["no-preference", "reduce"])
+          await run(browser, process.env.PROFILE, width, reduced);
+      return;
+    }
     for (const width of [1440, 320, 390, 430])
       for (const reduced of ["no-preference", "reduce"])
         await run(browser, "e3", width, reduced);

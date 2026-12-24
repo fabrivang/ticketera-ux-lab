@@ -13,16 +13,24 @@ import {
   type Mode,
   type Translate,
 } from "./program";
+import type { Variant } from "./motion/variants";
 import { Art } from "./shared";
 
+function resetDrag(element: HTMLElement) {
+  delete element.dataset.dragging;
+  element.style.removeProperty("--drag");
+  element.style.removeProperty("--fold");
+}
 export type OpenEvent = (item: EventItem, button: HTMLElement) => void;
 export function Spotlight({
   mode,
+  variant,
   items,
   open,
   t,
 }: {
   mode: Mode;
+  variant?: Variant;
   items: EventItem[];
   open: OpenEvent;
   t: Translate;
@@ -52,10 +60,59 @@ export function Spotlight({
     >
       <div
         className="scenes"
+        onPointerMove={
+          variant === "m3"
+            ? (e) => {
+                if (
+                  e.pointerType !== "mouse" ||
+                  matchMedia("(prefers-reduced-motion: reduce)").matches
+                )
+                  return;
+                const box = e.currentTarget.getBoundingClientRect();
+                e.currentTarget.style.setProperty(
+                  "--turn",
+                  ((e.clientX - box.left) / box.width - 0.5) * 6 + "deg",
+                );
+              }
+            : undefined
+        }
+        onPointerLeave={
+          variant === "m3"
+            ? (e) => e.currentTarget.style.removeProperty("--turn")
+            : undefined
+        }
+        onTouchMove={
+          variant && variant !== "m1"
+            ? (e) => {
+                if (
+                  e.touches.length !== 1 ||
+                  !start.current.length ||
+                  matchMedia("(prefers-reduced-motion: reduce)").matches
+                )
+                  return;
+                const dx = e.touches[0].clientX - start.current[0];
+                const dy = e.touches[0].clientY - start.current[1];
+                if (Math.abs(dx) <= Math.abs(dy)) return;
+                const shift = Math.max(-90, Math.min(90, dx * 0.65));
+                e.currentTarget.style.setProperty("--drag", shift + "px");
+                e.currentTarget.style.setProperty("--fold", shift / 16 + "deg");
+                e.currentTarget.dataset.dragging = "true";
+              }
+            : undefined
+        }
+        onTouchCancel={(e) => {
+          start.current = [];
+          resetDrag(e.currentTarget);
+        }}
         onTouchStart={(e) => {
-          start.current = [e.touches[0].clientX, e.touches[0].clientY];
+          start.current =
+            variant && e.touches.length !== 1
+              ? []
+              : [e.touches[0].clientX, e.touches[0].clientY];
         }}
         onTouchEnd={(e) => {
+          if (variant) resetDrag(e.currentTarget);
+          if (!start.current.length) return;
           const dx = e.changedTouches[0].clientX - start.current[0];
           if (
             Math.abs(dx) > 45 &&

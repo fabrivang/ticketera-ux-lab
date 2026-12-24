@@ -1,5 +1,6 @@
 "use client";
-import { useRef, useState } from "react";
+import Link from "next/link";
+import { useRef, useState, useEffect } from "react";
 import { flushSync } from "react-dom";
 import {
   CircleUserRound,
@@ -23,6 +24,7 @@ import {
 import { Art, Dialog, useLanguage } from "./shared";
 import { FilterBar, initial, refine, type Filters } from "./filters";
 import { Spotlight, type OpenEvent } from "./spotlight";
+import { variants, type Variant } from "./motion/variants";
 import { Purchase } from "./purchase";
 
 function motion() {
@@ -31,8 +33,10 @@ function motion() {
 
 export default function Explore({
   mode,
+  variant,
   today,
 }: {
+  variant?: Variant;
   mode: Mode;
   today: string;
 }) {
@@ -41,6 +45,31 @@ export default function Explore({
   const [selected, setSelected] = useState<EventItem>();
   const [account, setAccount] = useState(false);
   const results = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (
+      variant !== "m1" ||
+      !motion() ||
+      !window.IntersectionObserver ||
+      !Element.prototype.animate
+    )
+      return;
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        if (motion())
+          entry.target.animate(
+            [{ translate: "0 12px" }, { translate: "0 0" }],
+            { duration: 290, easing: "cubic-bezier(.2,.8,.2,1)" },
+          );
+      }
+    });
+    results.current?.querySelectorAll(".showItem").forEach((row) => {
+      if (row.getBoundingClientRect().top >= window.innerHeight)
+        observer.observe(row);
+    });
+    return () => observer.disconnect();
+  }, [variant]);
   const origin = useRef<HTMLElement>(null);
   const transition = useRef<ViewTransition | null>(null);
   const activeArt = useRef<HTMLElement | null>(null);
@@ -65,7 +94,12 @@ export default function Explore({
       ? matches
       : [items[0], items[2], items[1], items[3], items[8]];
   function update(patch: Partial<Filters>) {
-    const cards = results.current?.querySelectorAll("button") ?? [];
+    const cards =
+      variant === "m2"
+        ? (results.current?.parentElement?.querySelectorAll(
+            ".showItem,.chips button",
+          ) ?? [])
+        : (results.current?.querySelectorAll("button") ?? []);
     const positions =
       motion() && typeof Element.prototype.animate === "function"
         ? Array.from(
@@ -80,13 +114,17 @@ export default function Explore({
       const after = card.getBoundingClientRect();
       const x = before.left - after.left,
         y = before.top - after.top;
+      if (variant && Math.abs(y) > window.innerHeight) continue;
       if (x || y)
         card.animate(
           [
             { transform: "translate(" + x + "px," + y + "px)" },
             { transform: "none" },
           ],
-          { duration: 230, easing: "ease-out" },
+          {
+            duration: variant === "m2" ? 300 : 230,
+            easing: variant === "m2" ? "cubic-bezier(.2,.8,.2,1)" : "ease-out",
+          },
         );
     }
   }
@@ -169,7 +207,11 @@ export default function Explore({
     </div>
   );
   return (
-    <main className={"experience " + mode} lang={t("es-AR", "en")}>
+    <main
+      data-motion={variant}
+      className={"experience " + mode}
+      lang={t("es-AR", "en")}
+    >
       <header className="expWidth">
         <LabBrand />
         <label className="searchLab">
@@ -186,7 +228,13 @@ export default function Explore({
           />
         </label>
         <a
-          href={unified ? "/e3/organizadores" : "/organizadores?desde=" + mode}
+          href={
+            variant
+              ? "/motion/" + variant + "/organizadores"
+              : unified
+                ? "/e3/organizadores"
+                : "/organizadores?desde=" + mode
+          }
         >
           {t("Para organizadores", "For organizers")}
           <ArrowUpRight size={15} />
@@ -207,6 +255,7 @@ export default function Explore({
           key={t("es", "en") + filters.moment}
           items={featured}
           mode={mode}
+          variant={variant}
           t={t}
           open={open}
         />
@@ -299,6 +348,22 @@ export default function Explore({
           </div>
         )}
         <footer>
+          {variant && (
+            <nav aria-label={t("Comparar movimiento", "Compare motion")}>
+              <Link prefetch={false} href="/e3">
+                E3
+              </Link>
+              {variants.map((v) => (
+                <a
+                  key={v}
+                  aria-current={v === variant ? "page" : undefined}
+                  href={"/motion/" + v}
+                >
+                  {v.toUpperCase()}
+                </a>
+              ))}
+            </nav>
+          )}
           {t(
             "Precios finales en ARS · Eventos ficticios · Compra simulada",
             "Final prices in ARS · Fictional events · Simulated checkout",

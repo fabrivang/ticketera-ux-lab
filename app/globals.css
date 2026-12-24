@@ -1110,3 +1110,23 @@ dialog::backdrop {
 }
 .labFinal a { display:flex;align-items:center;gap:10px;min-height:48px }
 .labFinal b {font-size:24px}
+
+.motionOptions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+.motionOptions a {
+  display: flex;
+  flex: 1 1 280px;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  border-radius: 14px;
+  background: #f1f5ff;
+  color: #101c33;
+  font-weight: 600;
+}
+.motionOptions b { color: #214fdd }
+.motionOptions svg { margin-left: auto }
