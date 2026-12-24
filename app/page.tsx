@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { concepts, events, type Concept } from "./events";
 import { City, Photo } from "./art";
@@ -12,14 +13,28 @@ export default function Home() {
         <City />
       </header>
       <h1>
-        Cinco formas de <em>salir.</em>
+        Siete formas de <em>salir.</em>
       </h1>
       <p className="intro">
-        Compará las experiencias con los mismos seis eventos ficticios de
-        Córdoba.
+        E1 y E2 comparten nueve eventos ficticios. Las cinco propuestas
+        anteriores conservan la agenda original de Córdoba.
       </p>
       <div className="options newOptions">
         {[
+          {
+            key: "e1",
+            name: "Inmersión editorial",
+            show: events[0],
+            description:
+              "Una portada panorámica y una selección de eventos para explorar.",
+          },
+          {
+            key: "e2",
+            name: "Exploración inmersiva",
+            show: { ...events[5], image: "frecuencia" },
+            description:
+              "Recorré los afiches según el momento del día y compará horarios.",
+          },
           {
             key: "d1",
             name: "Minimalismo premium",
@@ -79,7 +94,12 @@ export default function Home() {
           </a>
         ))}
       </div>
-      <footer>Laboratorio de ticketing · Compras simuladas</footer>
+      <footer>
+        <Link className="underline" href="/organizadores">
+          Para organizadores
+        </Link>{" "}
+        · Laboratorio de ticketing · Compras simuladas
+      </footer>
     </main>
   );
 }
