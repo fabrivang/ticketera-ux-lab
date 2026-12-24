@@ -168,17 +168,33 @@ export default function Experience({
   const periods = windows(today, spanish);
   const range = periods.find((p) => p.label === date);
   const term = normalize(query.trim());
-  const filtered = events.filter(
+  const scheduled = range
+    ? events.flatMap((event) => {
+        const match = event.dates.find(
+          (day) => day >= range.from && day <= range.to,
+        );
+        if (!match) return [];
+        if (match === event.dates[0]) return [event];
+        // The catalog and purchase both use the first performance as the default.
+        return [
+          {
+            ...event,
+            dates: [match, ...event.dates.filter((day) => day !== match)],
+          },
+        ];
+      })
+    : events;
+  const filtered = scheduled.filter(
     (e) =>
       (!available || e.canBuy) &&
       (!city || city === e.city) &&
       (!category || category === e.category) &&
-      (!range || e.dates.some((d) => d >= range.from && d <= range.to)) &&
       normalize(
         [e.title, e.venue, e.city, e.artist, e.producer, e.category].join(" "),
       ).includes(term),
   );
-  const featured = filtered.includes(preview) ? preview : filtered[0];
+  const featured =
+    filtered.find((event) => event.title === preview.title) ?? filtered[0];
   const filtering = !!(term || city || category || date || available);
   function clear() {
     setQuery("");
