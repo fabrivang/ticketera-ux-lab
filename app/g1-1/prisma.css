@@ -1,0 +1,810 @@
+.prisma {
+  --tone: #121922;
+  --sub: #545e6b;
+  --border: #e0e4e8;
+  --curve: 18px;
+  --action: #d4fc57;
+  --ease: cubic-bezier(0.22, 0.78, 0.2, 1);
+  padding-inline: max(4vw, (100vw - 1440px)/2);
+  font-variant-numeric: tabular-nums;
+}
+.prisma header {
+  height: 80px;
+  flex-wrap: nowrap;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 16px;
+}
+.prisma .gg-logo {
+  font-size: 29px;
+  justify-self: start;
+  font-weight: 820;
+}
+.prisma .gg-logo i {
+  width: 7px;
+}
+.prisma
+  :where(
+    nav,
+    nav a,
+    .pr-user,
+    .pr-user button,
+    .pr-expand,
+    .pr-buy,
+    .pr-where,
+    .pr-where span,
+    .pr-filters,
+    .pr-heading,
+    .pr-label,
+    .pr-end
+  ) {
+  display: flex;
+  align-items: center;
+}
+.prisma nav {
+  gap: clamp(18px, 2.4vw, 42px);
+}
+.prisma nav a {
+  gap: 4px;
+  min-height: 44px;
+}
+.pr-user {
+  justify-self: end;
+  gap: 22px;
+}
+.pr-user button {
+  gap: 7px;
+  min-height: 44px;
+}
+.pr-user .pr-menu {
+  display: none;
+}
+.prisma .gg-select {
+  gap: 7px;
+}
+.prisma :focus-visible,
+.prisma .gg-select:focus-within,
+.prisma .gg-search:focus-within {
+  outline: 3px solid #3655bd;
+  outline-offset: 2px;
+}
+.pr-scenes {
+  display: flex;
+  gap: 10px;
+  height: clamp(325px, min(28.6vw, 45vh), 440px);
+  scroll-margin-top: 12px;
+}
+.pr-scene {
+  position: relative;
+  flex: 1;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--curve);
+  color: white;
+  background: #181c1b;
+  min-width: 0;
+}
+.pr-scene[data-expanded="true"] {
+  flex: 3.15;
+}
+.pr-scene .artwork,
+.pr-switch,
+.pr-scene:after {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+}
+.pr-scene:after {
+  content: "";
+  background: linear-gradient(0deg, rgba(5, 9, 14, 0.86), transparent 55%);
+  pointer-events: none;
+}
+.pr-scene[data-expanded="true"]:after {
+  background:
+    linear-gradient(90deg, #060d16dc, transparent 85%),
+    linear-gradient(0deg, #090c12a8, transparent 78%);
+}
+.pr-switch {
+  z-index: 1;
+  text-align: left;
+}
+.prisma .pr-switch:focus-visible {
+  outline: 3px solid var(--action);
+  outline-offset: -5px;
+}
+.pr-kind,
+.pr-expand {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  padding: 6px 11px;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 600;
+  background: #0b1119b8;
+  border-radius: 24px;
+}
+.pr-expand {
+  left: auto;
+  right: 16px;
+  background: white;
+  color: var(--tone);
+  gap: 6px;
+}
+.pr-switch strong {
+  position: absolute;
+  bottom: 23px;
+  left: 7%;
+  right: 7%;
+  font-size: clamp(24px, 2.05vw, 35px);
+  line-height: 1.04;
+  font-weight: 630;
+  letter-spacing: -0.045em;
+}
+.pr-copy {
+  position: absolute;
+  bottom: 9%;
+  left: clamp(24px, 2.7vw, 44px);
+  z-index: 2;
+  width: min(49vw, 720px);
+  pointer-events: none;
+}
+.pr-scene[data-expanded="true"] .pr-kind {
+  left: clamp(24px, 2.7vw, 44px);
+  top: 24px;
+}
+.pr-copy p {
+  font-size: 14px;
+  font-weight: 550;
+}
+.pr-copy h2 {
+  font-size: clamp(44px, 4.5vw, 72px);
+  line-height: 1.04;
+  letter-spacing: -0.06em;
+  font-weight: 650;
+  margin: 5px 0 15px;
+  text-wrap: balance;
+}
+.pr-where {
+  gap: 6px 22px;
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+.pr-where span {
+  gap: 7px;
+}
+.pr-where svg {
+  width: 16px;
+  height: 16px;
+}
+.pr-buy {
+  background: var(--action);
+  color: var(--tone);
+  min-height: 48px;
+  gap: 12px;
+  border-radius: 28px;
+  padding: 0 19px;
+  font-size: 15px;
+  font-weight: 680;
+  margin-top: 24px;
+  pointer-events: auto;
+}
+.pr-buy b {
+  border-left: 1px dashed #525f27;
+  padding-left: 12px;
+}
+.prisma .pr-popup {
+  padding: 36px;
+  display: grid;
+  gap: 18px;
+}
+.prisma dialog:has(.pr-popup) {
+  width: min(440px, 94vw);
+}
+.pr-popup h2 {
+  font-size: 24px;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+}
+.pr-popup nav {
+  display: grid;
+  gap: 5px;
+}
+@media (max-width: 1150px) {
+  .pr-user {
+    gap: 14px;
+  }
+  .pr-user button span,
+  .pr-expand span {
+    display: none;
+  }
+  .pr-user button {
+    width: 44px;
+    justify-content: center;
+  }
+  .pr-copy h2 {
+    font-size: 4.3vw;
+  }
+}
+@media (max-width: 940px) {
+  .prisma header {
+    display: flex;
+    justify-content: space-between;
+    height: 70px;
+    padding: 0;
+    gap: 6px;
+  }
+  .prisma header nav {
+    display: none;
+  }
+  .pr-user .pr-menu {
+    display: flex;
+  }
+  .pr-user {
+    gap: 3px;
+  }
+  .pr-user .gg-select {
+    font-size: 13px;
+    gap: 3px;
+  }
+  .pr-kind {
+    left: 10px;
+  }
+  .pr-expand {
+    right: 10px;
+  }
+  .pr-copy h2 {
+    font-size: 40px;
+  }
+  .pr-where {
+    display: grid;
+  }
+}
+@media (max-width: 760px) {
+  .prisma .gg-logo {
+    font-size: 24px;
+    gap: 6px;
+  }
+  .prisma .gg-logo i {
+    width: 5px;
+    height: 22px;
+  }
+  .prisma .gg-logo i:nth-child(2) {
+    height: 17px;
+  }
+  .prisma .gg-logo i:last-child {
+    height: 12px;
+  }
+  .pr-scenes {
+    height: clamp(345px, 89vw, 398px);
+    gap: 6px;
+    flex-direction: column;
+  }
+  .pr-scene {
+    min-height: 0;
+    border-radius: 14px;
+  }
+  .pr-scene[data-expanded="true"] {
+    flex: 4.85;
+  }
+  .pr-scene[data-expanded="false"]:after {
+    background: #080f1880;
+  }
+  .pr-scene[data-expanded="false"] .pr-kind {
+    display: none;
+  }
+  .pr-scene[data-expanded="true"] .pr-kind {
+    top: 12px;
+    left: 16px;
+    font-size: 11px;
+    padding: 3px 10px;
+  }
+  .pr-scene[data-expanded="true"]:after {
+    background:
+      linear-gradient(0deg, #05080ee6, transparent 96%),
+      linear-gradient(90deg, #05090f80, transparent);
+  }
+  .pr-switch strong {
+    bottom: 50%;
+    translate: 0 50%;
+    left: 16px;
+    font-size: 18px;
+    letter-spacing: -0.03em;
+  }
+  .pr-expand {
+    top: 50%;
+    translate: 0 -50%;
+    padding: 5px 9px;
+    right: 12px;
+  }
+  .pr-expand span {
+    display: inline;
+    font-size: 11px;
+  }
+  .pr-expand svg {
+    width: 14px;
+    height: 14px;
+  }
+  .pr-copy {
+    bottom: 16px;
+    left: 16px;
+    width: calc(100% - 32px);
+  }
+  .pr-copy h2 {
+    font-size: clamp(29px, 8vw, 42px);
+    margin: 4px 0 9px;
+  }
+  .pr-copy p,
+  .pr-where {
+    font-size: 12px;
+  }
+  .pr-where {
+    gap: 3px;
+  }
+  .pr-where svg {
+    width: 14px;
+    height: 14px;
+  }
+  .pr-buy {
+    margin-top: 13px;
+    font-size: 14px;
+    padding: 0 15px;
+    min-height: 44px;
+    gap: 8px;
+  }
+}
+@media (max-width: 380px) {
+  .prisma .gg-logo {
+    font-size: 22px;
+  }
+  .pr-user .gg-select span {
+    max-width: 84px;
+    line-height: 1.1;
+  }
+  .pr-user .gg-select svg:first-child {
+    display: none;
+  }
+  .pr-user button {
+    width: 36px;
+  }
+  .pr-user .gg-select {
+    font-size: 12px;
+  }
+  .pr-buy {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pr-scene {
+    transition: flex-grow 0.42s var(--ease);
+  }
+  .pr-scene img {
+    transition: scale 0.55s var(--ease);
+  }
+  .pr-scene[data-expanded="false"] img {
+    scale: 1.055;
+  }
+  .pr-copy,
+  .pr-switch strong {
+    animation: pr-in 0.28s var(--ease);
+  }
+  @keyframes pr-in {
+    from {
+      translate: 0 5px;
+      opacity: 0.72;
+    }
+  }
+  .pr-expand,
+  .pr-buy,
+  .pr-end svg {
+    transition:
+      background-color 0.16s,
+      transform 0.2s;
+  }
+  @media (hover: hover) {
+    .pr-switch:hover .pr-expand,
+    .pr-buy:hover {
+      background: #e8ff9d;
+    }
+    .pr-scene:has(.pr-switch:hover) img {
+      scale: 1.075;
+    }
+  }
+}
+.pr-heading {
+  justify-content: space-between;
+  gap: 18px;
+  padding: 30px 0 16px;
+}
+.pr-heading h1 {
+  font-size: clamp(32px, 3vw, 46px);
+  font-weight: 670;
+  line-height: 1.1;
+  letter-spacing: -0.06em;
+}
+.pr-heading .gg-search {
+  border-radius: 14px;
+  width: min(440px, 55%);
+  background: #f3f5f7;
+  margin: 0;
+}
+.pr-heading .gg-search input::placeholder {
+  font-size: 15px;
+}
+.pr-filters {
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+.pr-filters .gg-select,
+.pr-filters button {
+  min-height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 0;
+  font-weight: 550;
+}
+.pr-filters .gg-select[data-selected="true"],
+.pr-filters button:not(.pr-clear) {
+  background: var(--tone);
+  color: white;
+}
+.pr-filters .pr-clear {
+  border: 0;
+  text-decoration: underline;
+}
+.pr-filters [role="status"] {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--sub);
+}
+.pr-pass {
+  display: grid;
+  grid-template-columns: 8% 21% 1fr 21%;
+  gap: 2.3%;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  padding: 12px 20px 12px 4px;
+  position: relative;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: white;
+  min-height: 134px;
+}
+.pr-roll {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.pr-date {
+  display: grid;
+  justify-items: center;
+  line-height: 1.1;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.pr-date b {
+  font-size: 40px;
+  letter-spacing: -0.05em;
+  font-weight: 580;
+}
+.pr-date span {
+  margin-top: 5px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+.pr-pass .artwork {
+  height: 114px;
+  border-radius: 10px;
+}
+.pr-pass .print {
+  font-size: min(17cqw, 42px);
+  letter-spacing: -0.03em;
+  background: repeating-radial-gradient(
+    ellipse at 10% 100%,
+    #8c3422 0 5%,
+    #993e2a 5% 8%
+  );
+}
+.pr-details {
+  display: grid;
+  gap: 6px;
+  color: var(--sub);
+  font-size: 14px;
+  min-width: 0;
+}
+.pr-label {
+  font-size: 13px;
+  gap: 7px;
+  flex-wrap: wrap;
+  font-weight: 540;
+}
+.pr-label i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.pr-details strong {
+  font-size: clamp(21px, 1.75vw, 28px);
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  color: var(--tone);
+}
+.pr-details small {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--tone);
+}
+.pr-end {
+  align-self: stretch;
+  position: relative;
+  justify-content: flex-end;
+  gap: clamp(14px, 2vw, 38px);
+  border-left: 1px dashed #bac2ca;
+  margin-block: -12px;
+}
+.pr-end > span {
+  display: grid;
+  text-align: right;
+  font-size: 13px;
+  color: var(--sub);
+}
+.pr-end b {
+  font-size: 20px;
+  color: var(--tone);
+  letter-spacing: -0.03em;
+}
+.pr-end svg {
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  background: #eff1f4;
+  border-radius: 50%;
+  flex: none;
+}
+.pr-end:before,
+.pr-end:after,
+.prisma .totalBar:before,
+.prisma .totalBar:after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  left: -9.5px;
+  border-radius: 50%;
+  background: white;
+  border: 1px solid var(--border);
+  top: -9.5px;
+  clip-path: inset(50% 0 0 0);
+}
+.pr-end:after {
+  top: auto;
+  bottom: -9.5px;
+  rotate: 180deg;
+}
+.prisma .totalBar {
+  position: relative;
+  border-top: 1px dashed #aab2bc;
+}
+.prisma .totalBar:before {
+  rotate: -90deg;
+}
+.prisma .totalBar:after {
+  left: auto;
+  right: -9.5px;
+  rotate: 90deg;
+}
+.prisma .primary {
+  font-weight: 650;
+}
+.prisma .gg-empty button {
+  text-decoration: underline;
+}
+.prisma dialog {
+  margin: auto;
+  width: min(880px, 95vw);
+  border-radius: 20px;
+  background: white;
+}
+.prisma .orderScroll h2 {
+  font-weight: 640;
+}
+@media (max-width: 1000px) {
+  .pr-pass {
+    grid-template-columns: 10% 19% 1fr 22%;
+    gap: 2%;
+  }
+  .pr-end {
+    gap: 9px;
+  }
+  .pr-filters [role="status"] {
+    font-size: 12px;
+  }
+}
+@media (max-width: 760px) {
+  .pr-heading {
+    padding: 20px 0 12px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .pr-heading h1 {
+    font-size: 28px;
+  }
+  .pr-heading .gg-search {
+    order: 0;
+    width: 100%;
+    border-radius: 12px;
+  }
+  .pr-heading .gg-search input::placeholder {
+    font-size: 13px;
+  }
+  .pr-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    font-size: 13px;
+    gap: 7px;
+    margin-bottom: 12px;
+  }
+  .pr-filters .gg-select {
+    padding: 0 11px;
+    justify-content: start;
+    gap: 6px;
+    line-height: 1.1;
+    border-radius: 12px;
+  }
+  .pr-filters .gg-select svg:last-of-type {
+    margin-left: auto;
+  }
+  .pr-filters .gg-select svg {
+    flex: none;
+  }
+  .pr-filters [role="status"] {
+    grid-column: 1/-1;
+    margin: 3px 0 0;
+  }
+  .pr-pass {
+    grid-template-columns: 28% minmax(0, 1fr);
+    grid-template-areas: "photo date" "photo info" "cost cost";
+    padding: 11px 13px;
+    gap: 6px 13px;
+    border-radius: 14px;
+  }
+  .pr-pass .artwork {
+    grid-area: photo;
+    height: 100%;
+    min-height: 105px;
+  }
+  .pr-date {
+    grid-area: date;
+    display: flex;
+    gap: 5px;
+    align-items: baseline;
+  }
+  .pr-date b {
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .pr-date span {
+    margin: 0;
+    font-size: 11px;
+  }
+  .pr-details {
+    grid-area: info;
+    font-size: 12px;
+    gap: 4px;
+  }
+  .pr-label {
+    font-size: 11px;
+    gap: 4px;
+  }
+  .pr-details strong {
+    font-size: 19px;
+  }
+  .pr-end {
+    grid-area: cost;
+    border: 0;
+    border-top: 1px dashed #b9c2cb;
+    margin: 6px -13px -6px;
+    padding: 7px 12px 0;
+  }
+  .pr-end > span {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 12px;
+  }
+  .pr-end b {
+    font-size: 17px;
+  }
+  .pr-end svg {
+    height: 34px;
+    width: 34px;
+    padding: 7px;
+  }
+  .pr-end:before {
+    rotate: -90deg;
+  }
+  .pr-end:after {
+    left: auto;
+    right: -9.5px;
+    bottom: auto;
+    top: -9.5px;
+    rotate: 90deg;
+  }
+  .prisma dialog .orderPanel {
+    padding: 16px;
+  }
+  .prisma .purchase .artwork {
+    height: clamp(80px, 16dvh, 145px);
+  }
+  .prisma .purchase .print {
+    font-size: 36px;
+  }
+}
+@media (max-width: 370px) {
+  .pr-filters .gg-select {
+    font-size: 12px;
+    padding: 0 7px;
+    gap: 4px;
+  }
+  .pr-heading .gg-search input::placeholder {
+    font-size: 12px;
+  }
+  .prisma .totalBar .primary {
+    font-size: 13px;
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pr-roll {
+    animation: pr-filter 0.17s ease-out;
+  }
+  @keyframes pr-filter {
+    from {
+      transform: translateY(5px);
+    }
+  }
+  .pr-pass img {
+    transition: scale 0.38s var(--ease);
+  }
+  .pr-filters .gg-select {
+    transition: background-color 0.15s;
+  }
+  @media (hover: hover) {
+    .pr-pass:hover .artwork:not(.vertical) img {
+      scale: 1.045;
+    }
+    .pr-pass:hover .pr-end svg {
+      background: var(--action);
+      transform: translateX(2px);
+    }
+    .prisma nav a:hover {
+      text-decoration: underline;
+      text-underline-offset: 5px;
+    }
+  }
+  ::view-transition-group(prisma-art),
+  ::view-transition-new(prisma-art),
+  ::view-transition-old(prisma-art) {
+    animation-duration: 0.26s;
+    animation-timing-function: cubic-bezier(0.22, 0.78, 0.2, 1);
+  }
+  ::view-transition-old(prisma-art),
+  ::view-transition-new(prisma-art) {
+    height: 100%;
+    object-fit: cover;
+  }
+}
