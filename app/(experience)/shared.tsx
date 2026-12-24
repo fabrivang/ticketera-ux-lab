@@ -62,6 +62,15 @@ export function Art({
         <Image
           src={"/" + item.image + ".jpg"}
           fill
+          onLoad={({ currentTarget: image }) => {
+            const ratio = image.naturalWidth / image.naturalHeight;
+            image.dataset.format =
+              ratio < 0.95
+                ? "portrait"
+                : ratio <= 1.05
+                  ? "square"
+                  : "landscape";
+          }}
           alt=""
           sizes={
             eager

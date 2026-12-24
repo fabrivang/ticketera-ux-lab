@@ -37,7 +37,7 @@ export function Spotlight({
   const editorial = mode === "e1";
   return (
     <section
-      className="spotlight"
+      className={mode === "e3" ? "spotlight expWidth" : "spotlight"}
       aria-label={t("Destacados", "Highlights")}
       onKeyDown={(e) => {
         if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
@@ -73,6 +73,7 @@ export function Spotlight({
               key={item.title}
               className="scene"
               data-current={!offset}
+              aria-hidden={(mode === "e3" && Math.abs(offset) > 1) || undefined}
               onMouseDown={(e) => {
                 if (offset) e.preventDefault();
               }}
@@ -119,6 +120,7 @@ export function Spotlight({
             <span>
               <MapPin size={16} />
               {current.venue}
+              {mode === "e3" && " · " + current.city}
             </span>
           </div>
           {!editorial && (

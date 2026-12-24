@@ -13,12 +13,21 @@ export default function Home() {
         <City />
       </header>
       <h1>
-        Siete formas de <em>salir.</em>
+        Ocho formas de <em>salir.</em>
       </h1>
       <p className="intro">
-        E1 y E2 comparten nueve eventos ficticios. Las cinco propuestas
+        E1, E2 y E3 comparten nueve eventos ficticios. Las cinco propuestas
         anteriores conservan la agenda original de Córdoba.
       </p>
+      <div className="labFinal">
+        <Link prefetch={false} className="option e3" href="/e3">
+          <b>E3 · Agenda inmersiva</b>
+          <ArrowUpRight />
+        </Link>
+        <Link prefetch={false} href="/e3/organizadores">
+          Para organizadores · Ver demo simulada <ArrowUpRight />
+        </Link>
+      </div>
       <div className="options newOptions">
         {[
           {
@@ -95,7 +104,7 @@ export default function Home() {
         ))}
       </div>
       <footer>
-        <Link className="underline" href="/organizadores">
+        <Link prefetch={false} className="underline" href="/organizadores">
           Para organizadores
         </Link>{" "}
         · Laboratorio de ticketing · Compras simuladas

@@ -12,7 +12,7 @@ import {
 import Image from "next/image";
 import LabBrand from "../../lab-brand";
 import { Dialog, useLanguage } from "../shared";
-import type { Mode } from "../program";
+import type { Mode, Translate } from "../program";
 import "./landing.css";
 
 export default function Landing({ mode }: { mode: Mode }) {
@@ -86,46 +86,7 @@ export default function Landing({ mode }: { mode: Mode }) {
               <ArrowUpRight size={19} />
             </button>
           </div>
-          <figure>
-            <div className="dashboard">
-              <strong>Río Sonoro</strong>
-              <span>{t("Ventas por día", "Daily sales")}</span>
-              <div className="sales">
-                {[4, 7, 5, 12, 8, 16, 20].map((value, i) => (
-                  <div key={i}>
-                    <i style={{ height: value * 0.75 + "cqw" }} />
-                    {t("L M M J V S D", "M T W T F S S").split(" ")[i]}
-                  </div>
-                ))}
-              </div>
-              <span>{t("Entradas vendidas", "Tickets sold")}</span>
-              <b>72 / 100</b>
-            </div>
-            <div className="sampleTicket">
-              <Image
-                src="/1493225457124-a3eb161ffa5f.jpg"
-                alt=""
-                width={220}
-                height={98}
-              />
-              <b>Río Sonoro</b>
-              <span>General · 042</span>
-              <QrCode aria-label="QR" size={65} />
-            </div>
-            <div className="scanner">
-              <ScanLine size={32} />
-              <div>
-                <b>{t("Entrada válida", "Valid ticket")}</b>
-                <span>{t("Accesos", "Entries")} · 38 / 72</span>
-              </div>
-            </div>
-            <figcaption>
-              {t(
-                "Simulación con datos ficticios",
-                "Simulation with fictional data",
-              )}
-            </figcaption>
-          </figure>
+          <ProductPreview t={t} />
         </section>
         <section className="steps">
           {steps.map(([Icon, title, copy]) => (
@@ -187,5 +148,47 @@ export default function Landing({ mode }: { mode: Mode }) {
         </Dialog>
       )}
     </main>
+  );
+}
+
+export function ProductPreview({ t }: { t: Translate }) {
+  return (
+    <figure>
+      <div className="dashboard">
+        <strong>Río Sonoro</strong>
+        <span>{t("Ventas por día", "Daily sales")}</span>
+        <div className="sales">
+          {[4, 7, 5, 12, 8, 16, 20].map((value, i) => (
+            <div key={i}>
+              <i style={{ height: value * 0.75 + "cqw" }} />
+              {t("L M M J V S D", "M T W T F S S").split(" ")[i]}
+            </div>
+          ))}
+        </div>
+        <span>{t("Entradas vendidas", "Tickets sold")}</span>
+        <b>72 / 100</b>
+      </div>
+      <div className="sampleTicket">
+        <Image
+          src="/1493225457124-a3eb161ffa5f.jpg"
+          alt=""
+          width={220}
+          height={98}
+        />
+        <b>Río Sonoro</b>
+        <span>General · 042</span>
+        <QrCode aria-label="QR" size={65} />
+      </div>
+      <div className="scanner">
+        <ScanLine size={32} />
+        <div>
+          <b>{t("Entrada válida", "Valid ticket")}</b>
+          <span>{t("Accesos", "Entries")} · 38 / 72</span>
+        </div>
+      </div>
+      <figcaption>
+        {t("Simulación con datos ficticios", "Simulation with fictional data")}
+      </figcaption>
+    </figure>
   );
 }

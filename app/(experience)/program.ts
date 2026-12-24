@@ -1,6 +1,6 @@
 import { events, money } from "../events";
 export type Translate = (es: string, en: string) => string;
-export type Mode = "e1" | "e2";
+export type Mode = "e1" | "e2" | "e3";
 export const argentinaToday = () =>
   new Intl.DateTimeFormat("sv-SE", {
     timeZone: "America/Argentina/Cordoba",

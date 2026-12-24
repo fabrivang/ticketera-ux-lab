@@ -1097,3 +1097,16 @@ dialog::backdrop {
     font-size: 13px;
   }
 }
+
+.labFinal {
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  background:#214fdd;
+  color:white;
+  border-radius:18px;
+  padding:14px 24px;
+  margin-top:24px;
+}
+.labFinal a { display:flex;align-items:center;gap:10px;min-height:48px }
+.labFinal b {font-size:24px}

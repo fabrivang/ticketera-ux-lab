@@ -45,7 +45,8 @@ export default function Explore({
   const transition = useRef<ViewTransition | null>(null);
   const activeArt = useRef<HTMLElement | null>(null);
   const items = program(today, t);
-  const discovery = mode === "e2";
+  const unified = mode === "e3";
+  const discovery = mode !== "e1";
   // Keep the opening feature out of the first grid slot, even after filtering.
   const catalog = discovery ? items : [...items.slice(1), items[0]];
   const matches = refine(catalog, filters);
@@ -54,10 +55,15 @@ export default function Explore({
         (a.dates[0] + a.time).localeCompare(b.dates[0] + b.time),
       )
     : matches;
-  const filtered = Object.values({ ...filters, moment: "" }).some(Boolean);
-  const featured = discovery
-    ? matches
-    : [items[0], items[2], items[1], items[3], items[8]];
+  const filtered = Object.values({
+    ...filters,
+    moment: unified ? filters.moment : "",
+  }).some(Boolean);
+  const featured = unified
+    ? [items[0], items[1], items[2], items[4], items[3]]
+    : discovery
+      ? matches
+      : [items[0], items[2], items[1], items[3], items[8]];
   function update(patch: Partial<Filters>) {
     const cards = results.current?.querySelectorAll("button") ?? [];
     const positions =
@@ -144,6 +150,24 @@ export default function Explore({
   const title = discovery
     ? t("¿Cuándo salís?", "When are you going out?")
     : t("Explorá eventos", "Explore events");
+  const momentControls = discovery && (
+    <div className="expWidth moments">
+      <h1>{unified ? t("Agenda", "Schedule") : title}</h1>
+      <div>
+        {moments.map(([moment, Icon]) => (
+          <button
+            key={moment}
+            aria-pressed={filters.moment === moment}
+            onClick={() => update({ moment })}
+          >
+            <Icon size={18} />
+            {filterLabel(moment, t) || t("Todo", "All")}
+            <small>{refine(items, { ...filters, moment }).length}</small>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
   return (
     <main className={"experience " + mode} lang={t("es-AR", "en")}>
       <header className="expWidth">
@@ -161,7 +185,9 @@ export default function Explore({
             onChange={(e) => update({ query: e.target.value })}
           />
         </label>
-        <a href={"/organizadores?desde=" + mode}>
+        <a
+          href={unified ? "/e3/organizadores" : "/organizadores?desde=" + mode}
+        >
           {t("Para organizadores", "For organizers")}
           <ArrowUpRight size={15} />
         </a>
@@ -175,24 +201,7 @@ export default function Explore({
           <span>{t("Mi cuenta", "My account")}</span>
         </button>
       </header>
-      {discovery && (
-        <div className="expWidth moments">
-          <h1>{title}</h1>
-          <div>
-            {moments.map(([moment, Icon]) => (
-              <button
-                key={moment}
-                aria-pressed={filters.moment === moment}
-                onClick={() => update({ moment })}
-              >
-                <Icon size={18} />
-                {filterLabel(moment, t) || t("Todo", "All")}
-                <small>{refine(items, { ...filters, moment }).length}</small>
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
+      {!unified && momentControls}
       {!filtered && featured.length > 0 && (
         <Spotlight
           key={t("es", "en") + filters.moment}
@@ -202,10 +211,15 @@ export default function Explore({
           open={open}
         />
       )}
-      <section className="expWidth catalog">
+      {unified && momentControls}
+      <section className={unified ? "expWidth catalog e2" : "expWidth catalog"}>
         <div className="catalogTop">
           <div>
-            {discovery ? <h2>{t("Agenda", "Schedule")}</h2> : <h1>{title}</h1>}
+            {unified ? null : discovery ? (
+              <h2>{t("Agenda", "Schedule")}</h2>
+            ) : (
+              <h1>{title}</h1>
+            )}
             <span role="status">
               {matches.length} {t("eventos", "events")}
             </span>
@@ -247,6 +261,9 @@ export default function Explore({
                   {discovery
                     ? item.category
                     : stamp(item.dates[0], t) + " · " + item.time + " h"}
+                  {unified &&
+                    item.sponsored &&
+                    t(" · Promocionado", " · Sponsored")}
                   {item.dates.length > 1 ? " · " + stamp(item.dates[1], t) : ""}
                 </span>
                 <strong>{item.title}</strong>

@@ -51,7 +51,9 @@ const assert = require("node:assert/strict");
           fullPage: true,
         });
       }
-      await page.goto("http://localhost:3000/", { waitUntil: "networkidle" });
+      await page.goto(process.env.LAB_URL || "http://localhost:3000/", {
+        waitUntil: "networkidle",
+      });
       await capture("lab");
       for (const mode of ["d1", "d2", "a", "b", "c"]) {
         await click(".option." + mode);
