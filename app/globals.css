@@ -1011,3 +1011,89 @@ dialog::backdrop {
     display: none;
   }
 }
+.labBrand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 20px;
+  font-weight: 760;
+  letter-spacing: -0.055em;
+}
+.labBrand svg {
+  color: var(--accent, #214fdd);
+  transform: rotate(-18deg);
+}
+.lab .labBrand {
+  margin-right: auto;
+  --accent: #214fdd;
+}
+@media (max-width: 680px) {
+  .labBrand {
+    font-size: 17px;
+    gap: 5px;
+  }
+  .labBrand svg {
+    width: 23px;
+  }
+}
+.newOptions {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.newOptions .option {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #e2ebff;
+  color: #122452;
+}
+.newOptions .option.d2 {
+  background: #dbf4e8;
+  color: #13342c;
+}
+.newOptions .option > div:first-child {
+  padding: 24px;
+}
+.newOptions .letter {
+  display: inline-block;
+  width: 40px;
+  border-color: currentColor;
+}
+.newOptions h2 {
+  line-height: 1.1;
+  margin-top: 15px;
+  font-size: 24px;
+}
+.newOptions p {
+  color: inherit;
+  font-size: 15px;
+}
+.newArt {
+  position: relative;
+  min-height: 160px;
+}
+.newArt svg {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: white;
+  border-radius: 50%;
+  padding: 7px;
+  width: 36px;
+  height: 36px;
+}
+@media (max-width: 900px) {
+  .newOptions {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .newOptions .option > div:first-child {
+    padding: 14px;
+  }
+  .newOptions h2 {
+    font-size: 20px;
+  }
+  .newOptions p {
+    font-size: 13px;
+  }
+}

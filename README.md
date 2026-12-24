@@ -1,6 +1,6 @@
 # Ticketera UX Lab
 
-Pulso compara tres experiencias de compra simulada en Córdoba. Abrí la raíz para elegir Editorial (/a), Inmersivo (/b) o Directo (/c).
+El comparador reúne cinco experiencias de compra simulada en Córdoba. Las dos evoluciones de C son Minimalismo premium (/d1) y Minimalismo inmersivo (/d2). También se pueden recorrer las propuestas originales Editorial (/a), Inmersivo (/b) y Directo (/c).
 
 - [Matriz de referencias](docs/benchmark.md)
 - [Decisiones, puntajes y oportunidades para organizadores](docs/decisiones.md)

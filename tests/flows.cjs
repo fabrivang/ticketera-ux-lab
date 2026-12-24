@@ -53,11 +53,24 @@ const assert = require("node:assert/strict");
       }
       await page.goto("http://localhost:3000/", { waitUntil: "networkidle" });
       await capture("lab");
-      for (const mode of ["a", "b", "c"]) {
+      for (const mode of ["d1", "d2", "a", "b", "c"]) {
         await click(".option." + mode);
         await page.waitForLoadState("networkidle");
         await capture(mode);
-        if (mode === "c") {
+        if (mode.startsWith("d")) {
+          if (mode === "d2") {
+            await page.getByRole("button", { name: /Mañana/ }).click();
+            assert.equal(await el(".card").count(), 1);
+            await page.getByRole("button", { name: /Todo el día/ }).click();
+          } else {
+            await el(".highlights button").first().click();
+            await el("dialog").waitFor();
+            await page.keyboard.press("Escape");
+          }
+          await el("select").first().selectOption("Dom 17");
+          assert.equal(await el(".card").count(), 2);
+          await el("select").first().selectOption("");
+        } else if (mode === "c") {
           await button("Dom 17").click();
           assert.equal(await el(".card").count(), 2);
           await button("Todas").click();
@@ -73,7 +86,9 @@ const assert = require("node:assert/strict");
         }
         await el("input").fill("guemes");
         assert.equal(await el(".card").count(), 1);
-        await el("select").first().selectOption("Música");
+        await page
+          .getByLabel("Categoría", { exact: true })
+          .selectOption("Música");
         await el(".empty button").press("Enter");
         assert(
           await el(".list").evaluate((node) => node === document.activeElement),
@@ -106,7 +121,7 @@ const assert = require("node:assert/strict");
         await button("Volver a la agenda").click();
         assert.equal(await el(".card").count(), 1);
         await click(".compare");
-        await el(".options").waitFor();
+        await el(".option." + mode).waitFor();
         assert.deepEqual(errors, []);
         console.log(width, mode, "OK");
       }
