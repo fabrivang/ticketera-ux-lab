@@ -130,7 +130,7 @@ function Navigation({ close }: { close?: () => void }) {
       <a href="#eventos" onClick={close}>
         Eventos
       </a>
-      <Link href="/e3/organizadores" prefetch={false}>
+      <Link href="/g1-1/organizadores" prefetch={false}>
         Para organizadores <ArrowUpRight size={15} />
       </Link>
     </nav>
