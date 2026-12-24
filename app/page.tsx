@@ -13,12 +13,18 @@ export default function Home() {
         <City />
       </header>
       <h1>
-        Ocho formas de <em>salir.</em>
+        Nueve formas de <em>salir.</em>
       </h1>
       <p className="intro">
-        E1, E2 y E3 comparten nueve eventos ficticios. Las cinco propuestas
+        F, E1, E2 y E3 comparten nueve eventos ficticios. Las cinco propuestas
         anteriores conservan la agenda original de Córdoba.
       </p>
+      <nav className="motionOptions" aria-label="Concepto F">
+        <Link prefetch={false} href="/f" className="option f">
+          <b>F · Pliego</b> Cartelera con presupuesto grupal y comparación de
+          planes <ArrowUpRight size={18} />
+        </Link>
+      </nav>
       <div className="labFinal">
         <Link prefetch={false} className="option e3" href="/e3">
           <b>E3 · Agenda inmersiva</b>
