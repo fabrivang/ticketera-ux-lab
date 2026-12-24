@@ -1,0 +1,28 @@
+.theatreDemo h2 {
+  font-size: 24px;
+  margin: 12px 0;
+}
+.demoStats {
+  padding: 16px;
+  background: var(--soft);
+  border-radius: 16px;
+}
+.demoStats span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+.demoStats span b {
+  margin-left: auto;
+}
+.demoStats progress {
+  width: 100%;
+  accent-color: var(--accent);
+}
+.theatreDemo .primary {
+  width: 100%;
+}
+.promoters dialog:has(.theatreDemo) {
+  height: fit-content;
+}

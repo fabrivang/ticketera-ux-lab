@@ -1,0 +1,65 @@
+/* Leave room for the corners of the original artwork, even on hover. */
+.prisma12 :is(.pr-pass, .purchase) .artwork {
+  background: #edeff1;
+}
+.gg.prisma12 :is(.pr-pass, .purchase) .artwork img {
+  object-fit: contain;
+  object-position: center;
+  padding: 4px;
+}
+.gg.prisma12 .purchase .artwork img {
+  padding: 8px;
+}
+.prisma12 .pr-pass:hover .artwork img {
+  scale: 1;
+}
+.prisma12 .pr-end {
+  gap: clamp(10px, 1.2vw, 22px);
+}
+.prisma12 .pr-end .pr-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 24px;
+  background: #eff1f4;
+  color: var(--tone);
+  font-size: 14px;
+  font-weight: 650;
+}
+.prisma12 .pr-end .pr-action[data-sale="true"] {
+  background: var(--tone);
+  color: white;
+}
+.prisma12 .pr-pass:is(:focus-visible, :hover) .pr-action[data-sale="true"] {
+  background: var(--action);
+  color: var(--tone);
+}
+@media (min-width: 761px) {
+  .prisma12 .pr-pass {
+    grid-template-columns: 8% 21% minmax(0, 1fr) max(216px, 21%);
+  }
+}
+@media (max-width: 760px) {
+  .gg.prisma12 .purchase .artwork img {
+    padding-inline: 60px;
+  }
+  .prisma12 .pr-end {
+    padding-block: 4px 0;
+    margin-top: 3px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @media (hover: hover) {
+    .prisma12 .pr-pass:not(:hover) .artwork img {
+      scale: 0.97;
+    }
+  }
+  .prisma12 .pr-action {
+    transition:
+      background-color 160ms,
+      color 160ms;
+  }
+}

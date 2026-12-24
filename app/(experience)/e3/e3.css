@@ -1,0 +1,211 @@
+.e3 .spotlight {
+  display: grid;
+  grid-template-columns: 58% 1fr;
+  grid-template-rows: 1fr auto;
+  column-gap: 4%;
+  margin-block: 18px 32px;
+}
+.e3 .scenes {
+  grid-row: span 2;
+  min-height: clamp(340px, 30vw, 412px);
+}
+.e3 .scene {
+  width: 86%;
+  height: 100%;
+  transform: translateX(calc(-50% + var(--offset) * 82%)) scale(0.87);
+  opacity: 0.55;
+}
+.e3 .scene[data-current="true"] {
+  transform: translateX(-50%);
+  opacity: 1;
+}
+.e3 .scene:has([data-format="square"]) {
+  width: auto;
+  aspect-ratio: 1;
+}
+.e3 .scene[aria-hidden="true"] {
+  opacity: 0;
+  pointer-events: none;
+}
+.e3 .sceneFacts {
+  margin: 8px 0;
+}
+.e3 .eyebrow {
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.e3 .scene:has(.vertical, [data-format="portrait"]) {
+  width: auto;
+  aspect-ratio: 5/7;
+}
+.e3 .artwork img:is([data-format="portrait"], [data-format="square"]),
+.e3 .vertical img {
+  object-fit: contain;
+}
+.e3 .sceneInfo,
+.e3 .stepping {
+  position: static;
+}
+.e3 .sceneInfo {
+  align-self: center;
+  padding: 14px 0;
+}
+.e3 .sceneInfo h2 {
+  font-size: clamp(40px, 5.4vw, 82px);
+  line-height: 1;
+  letter-spacing: -0.065em;
+  overflow-wrap: anywhere;
+  margin-block: 14px;
+}
+.e3 .sceneInfo h2.longName {
+  font-size: clamp(30px, 3vw, 44px);
+}
+.e3 .eyebrow {
+  color: var(--accent);
+  font-weight: 700;
+}
+.e3 .eyebrow span:last-child {
+  margin-left: 10px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.e3 .sceneFacts {
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+.e3 .sceneInfo p {
+  margin-top: 6px;
+  color: var(--muted);
+}
+.e3 .sceneInfo .primary {
+  margin-top: 20px;
+}
+.e3 .stepping {
+  justify-content: flex-start;
+  gap: 12px;
+}
+.e3 .moments {
+  padding-block: 20px 12px;
+}
+.e3 .moments h1 {
+  font-size: 36px;
+}
+.e3 .catalogTop {
+  align-items: center;
+  margin-bottom: 16px;
+}
+.e3 .catalog {
+  margin-top: 0;
+}
+.e3 .showItem .artwork {
+  aspect-ratio: 1.5;
+}
+.e3 .showItem .vertical {
+  background: #151231;
+}
+.e3 dialog {
+  height: fit-content;
+  padding: 0;
+  overflow: auto;
+}
+.e3 .totalBar {
+  flex: none;
+}
+.e3 .orderScroll {
+  min-height: 0;
+  overscroll-behavior: contain;
+}
+.e3 .edit {
+  min-height: 44px;
+}
+@media (max-width: 820px) {
+  .e3 .spotlight {
+    grid-template-columns: 50% 1fr;
+  }
+  .e3 .sceneInfo h2 {
+    font-size: 36px;
+  }
+  .e3 .moments h1 {
+    font-size: 29px;
+  }
+}
+@media (max-width: 680px) {
+  .e3 .spotlight {
+    display: block;
+    margin-block: 0 18px;
+  }
+  .e3 .scenes {
+    height: clamp(178px, 53vw, 280px);
+    min-height: 0;
+  }
+  .e3 .scene {
+    border-radius: 14px;
+  }
+  .e3 .sceneInfo {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 0 0;
+  }
+  .e3 .sceneInfo h2,
+  .e3 .sceneInfo h2.longName {
+    font-size: clamp(25px, 7vw, 34px);
+    margin: 6px 0;
+  }
+  .e3 .sceneInfo .primary {
+    margin: 0;
+    padding: 0 12px;
+  }
+  .e3 .sceneInfo .primary svg {
+    display: none;
+  }
+  .e3 .sceneInfo p,
+  .e3 .eyebrow,
+  .e3 .sceneFacts {
+    font-size: 14px;
+  }
+  .e3 .sceneFacts {
+    gap: 4px 10px;
+  }
+  .e3 .stepping {
+    justify-content: space-between;
+    margin-top: 8px;
+  }
+  .e3 .moments {
+    padding: 10px 0;
+    gap: 6px;
+  }
+  .e3 .moments button {
+    padding: 0 6px;
+  }
+  .e3 .moments small {
+    display: inline;
+  }
+  .e3 .showItem .artwork {
+    aspect-ratio: 4/5;
+  }
+  .e3 .purchase .artwork {
+    height: min(18dvh, 145px);
+  }
+  .e3 .orderPanel {
+    max-height: 74dvh;
+  }
+  .e3 .totalBar {
+    flex-wrap: wrap;
+    padding: 10px 12px;
+  }
+  .e3 .ticketCount {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 370px) {
+  .e3 .moments button {
+    padding: 0 3px;
+    font-size: 13px;
+  }
+  .e3 .sceneInfo .primary {
+    padding: 0 8px;
+  }
+}

@@ -1,0 +1,983 @@
+.gg {
+  --tone: #101114;
+  --paper: #fff;
+  --border: #dedfe3;
+  --sub: #525760;
+  --action: #d5ff39;
+  --button: #131313;
+  --curve: 12px;
+  background: var(--paper);
+  color: var(--tone);
+  min-height: 100dvh;
+  font-size: 15px;
+  padding: 0 max(4vw, (100vw - 1500px)/2);
+}
+.gg :where(button, a, label) {
+  touch-action: manipulation;
+}
+.gg :focus-visible,
+.gg-search:focus-within,
+.gg-select:focus-within {
+  outline: 3px solid #bf3e00;
+  outline-offset: 3px;
+}
+.gg header,
+.gg-logo,
+.gg-logo span,
+.gg-search,
+.gg-location,
+.gg-select,
+.gg-tools,
+.gg-stock,
+.gg-head,
+.gg-bottom,
+.gg-bottom a,
+.gg-buy,
+.gg .primary,
+.gg .round,
+.gg .counter,
+.gg .totalBar,
+.gg .ticketCount {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.gg header {
+  height: 88px;
+  gap: 4vw;
+}
+.gg-logo {
+  font-weight: 900;
+  font-size: 32px;
+  line-height: 1;
+  letter-spacing: -0.065em;
+}
+.gg-logo span {
+  gap: 3px;
+}
+.gg-logo i {
+  width: 8px;
+  height: 28px;
+  transform: skew(-20deg);
+  background: currentColor;
+}
+.gg-logo i:nth-child(2) {
+  height: 21px;
+}
+.gg-logo i:last-child {
+  height: 14px;
+}
+.gg-search {
+  margin-left: auto;
+  background: #f4f5f6;
+  width: min(44vw, 480px);
+  height: 46px;
+  border-radius: 30px;
+  padding: 0 18px;
+  font-weight: 450;
+}
+.gg-search input {
+  width: 100%;
+  font-size: 16px;
+}
+.gg-search svg {
+  flex: none;
+}
+.gg-select {
+  display: inline-flex;
+  position: relative;
+  min-height: 44px;
+  font-weight: 600;
+  gap: 6px;
+}
+.gg-select select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+.gg-location {
+  gap: 5px;
+}
+.gg-head {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin: 36px 0 20px;
+}
+.gg-head h1 {
+  font-size: clamp(28px, 3vw, 50px);
+  font-weight: 750;
+  letter-spacing: -0.06em;
+  line-height: 1.15;
+}
+.gg-head sup {
+  font-size: 14px;
+  letter-spacing: 0;
+  vertical-align: middle;
+}
+.gg-tools {
+  flex-wrap: wrap;
+  font-size: 14px;
+  gap: 4px 10px;
+}
+.gg-tools .gg-select,
+.gg-stock {
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  padding: 0 16px;
+  min-height: 44px;
+  font-weight: 550;
+}
+.gg-stock {
+  cursor: pointer;
+}
+.gg-stock input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--tone);
+}
+.gg-tools button {
+  min-height: 44px;
+  text-decoration: underline;
+}
+.gg-bottom {
+  justify-content: space-between;
+  padding: 28px 0;
+  margin-top: 48px;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+  color: var(--sub);
+  font-size: 14px;
+}
+.gg-bottom a {
+  font-weight: 700;
+  min-height: 44px;
+}
+.gg-empty {
+  padding: 8vh 0;
+}
+.gg .artwork {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: #242030;
+  isolation: isolate;
+  container-type: inline-size;
+}
+.gg .artwork img {
+  object-fit: cover;
+}
+.gg .vertical {
+  background: #2b1543;
+}
+.gg .vertical img {
+  object-fit: contain;
+}
+.gg .print {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  font: italic 22cqw/0.88 var(--serif);
+  color: white;
+  background: repeating-radial-gradient(
+    ellipse at 15% 80%,
+    #c2381c 0 5%,
+    #d44926 5% 8%
+  );
+}
+.gg-scenes {
+  display: flex;
+  gap: 8px;
+  height: clamp(425px, 37vw, 575px);
+}
+.gg-scene {
+  position: relative;
+  isolation: isolate;
+  color: white;
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  border-radius: var(--curve);
+  background: #141514;
+}
+.gg-scene[data-active="true"] {
+  flex: 4;
+}
+.gg-scene .artwork,
+.gg-switch,
+.gg-scene:after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.gg-scene:after {
+  content: "";
+  background:
+    linear-gradient(0deg, #06090de6, transparent 73%),
+    linear-gradient(90deg, #0908126b, transparent);
+  pointer-events: none;
+}
+.gg-scene[data-active="false"]:after {
+  background: linear-gradient(0deg, #050608f5, transparent 60%);
+}
+.gg-scene .gg-switch {
+  z-index: 1;
+  text-align: left;
+}
+.gg .gg-switch:focus-visible {
+  outline: 3px solid var(--action);
+  outline-offset: -5px;
+}
+.gg-tag,
+.gg-switch svg {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  border-radius: 100px;
+  background: #101014ae;
+  padding: 7px 13px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.gg-switch svg {
+  left: auto;
+  right: 14px;
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  background: white;
+  color: black;
+}
+.gg-switch b {
+  position: absolute;
+  bottom: 22px;
+  left: 18px;
+  right: 14px;
+  font: 800 clamp(28px, 2.6vw, 44px)/0.96 var(--bold);
+  text-transform: uppercase;
+}
+.gg-caption {
+  position: absolute;
+  bottom: 8%;
+  left: 5%;
+  width: 90%;
+  z-index: 2;
+  pointer-events: none;
+}
+.gg-caption p {
+  font-weight: 550;
+  text-shadow: 0 1px 5px #000;
+}
+.gg-caption p span {
+  color: var(--action);
+  margin: 0 6px;
+}
+.gg-caption h2 {
+  font: 800 clamp(64px, 7.7vw, 125px)/0.97 var(--bold);
+  text-transform: uppercase;
+  letter-spacing: -0.035em;
+  margin: 4px 0 14px;
+  text-wrap: balance;
+}
+.gg-buy,
+.gg .primary {
+  width: fit-content;
+  min-height: 50px;
+  background: var(--action);
+  color: var(--button);
+  border-radius: 50px;
+  padding: 0 21px;
+  font-weight: 700;
+  pointer-events: auto;
+  font-size: 15px;
+}
+.gg-buy {
+  margin-top: 24px;
+}
+.gg-buy strong {
+  border-left: 1px solid;
+  padding-left: 10px;
+}
+.gg-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 3vw;
+}
+.gg-entry {
+  display: grid;
+  grid-template-columns: 26% 1fr auto auto;
+  align-items: center;
+  gap: 16px;
+  padding: 21px 0;
+  text-align: left;
+  border-top: 1px solid var(--border);
+  min-width: 0;
+}
+.gg-entry .artwork {
+  height: 128px;
+  border-radius: var(--curve);
+}
+.gg-info,
+.gg-cost {
+  display: grid;
+  color: var(--sub);
+  font-size: 14px;
+}
+.gg-info small {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--tone);
+  text-transform: uppercase;
+}
+.gg-info strong {
+  font-size: clamp(20px, 1.7vw, 30px);
+  font-weight: 700;
+  line-height: 1.07;
+  letter-spacing: -0.04em;
+  margin: 6px 0;
+  color: var(--tone);
+}
+.gg-cost {
+  text-align: right;
+}
+.gg-cost b {
+  font-size: 17px;
+  color: var(--tone);
+}
+.gg-cost small {
+  font-size: 13px;
+}
+.gg dialog {
+  height: fit-content;
+  background: var(--paper);
+  color: var(--tone);
+  overflow: auto;
+  border-radius: var(--curve);
+  width: min(860px, 96vw);
+}
+.gg .dialogBody {
+  position: relative;
+}
+.gg .purchase {
+  display: grid;
+  grid-template-columns: 38% 1fr;
+}
+.gg .purchase .artwork {
+  height: 100%;
+}
+.gg .orderPanel {
+  padding: 32px;
+  min-width: 0;
+}
+.gg .orderScroll {
+  display: grid;
+  gap: 8px;
+}
+.gg .orderScroll h2 {
+  font-size: 32px;
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+  font-weight: 700;
+  outline: none;
+}
+.gg .orderScroll p {
+  color: var(--sub);
+}
+.gg .kicker {
+  font-weight: 700;
+  padding-right: 45px;
+  min-height: 32px;
+}
+.gg .orderScroll fieldset {
+  margin: 10px 0;
+  min-width: 0;
+}
+.gg .pill {
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  margin: 6px 5px 0 0;
+  min-height: 44px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.gg .pill[aria-pressed="true"] {
+  background: var(--tone);
+  color: white;
+}
+.gg .round {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  justify-content: center;
+  background: white;
+  color: #18181e;
+  border-radius: 50%;
+}
+.gg .dismissEvent {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  z-index: 1;
+}
+.gg .ticketCount,
+.gg .totalBar {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding-top: 16px;
+  margin-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.gg .ticketCount small,
+.gg .totalBar strong {
+  display: block;
+}
+.gg .totalBar strong {
+  font-size: 19px;
+}
+.gg .edit {
+  justify-self: start;
+  text-decoration: underline;
+  min-height: 42px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gg-scene {
+    transition: flex-grow 0.46s cubic-bezier(0.22, 0.74, 0.18, 1);
+  }
+  .gg-caption,
+  .gg dialog[open],
+  .gg .counter span,
+  .gg .totalBar strong {
+    animation: gg-rise 0.25s ease-out;
+  }
+  @keyframes gg-rise {
+    from {
+      transform: translateY(7px);
+    }
+  }
+  .gg-entry img,
+  .gg-entry svg,
+  .gg-buy svg,
+  .gg-switch svg {
+    transition: transform 0.28s ease;
+  }
+  .gg button:active:not(.gg-switch) {
+    translate: 0 1px;
+  }
+  @media (hover: hover) {
+    .gg-entry:hover img {
+      transform: scale(1.05);
+    }
+    .gg-entry:hover svg,
+    .gg-buy:hover svg {
+      transform: translate(3px, -3px);
+    }
+    .gg-switch:hover svg {
+      transform: rotate(90deg);
+    }
+  }
+}
+@media (max-width: 1100px) {
+  .gg-list {
+    grid-template-columns: 1fr;
+  }
+  .gg-entry {
+    grid-template-columns: 154px 1fr auto auto;
+  }
+  .gg-scene[data-active="true"] {
+    flex: 3;
+  }
+  .gg-scene[data-active="false"] .gg-tag {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .gg header {
+    flex-wrap: wrap;
+    gap: 10px;
+    height: auto;
+    justify-content: space-between;
+    padding: 12px 0 16px;
+  }
+  .gg-search {
+    order: 3;
+    width: 100%;
+    height: 44px;
+    padding: 0 12px;
+    gap: 7px;
+  }
+  .gg-search input::placeholder {
+    font-size: 14px;
+  }
+  .gg-logo {
+    font-size: 27px;
+  }
+  .gg-scenes {
+    flex-direction: column;
+    height: clamp(406px, 108vw, 500px);
+    gap: 5px;
+  }
+  .gg-scene[data-active="true"] {
+    flex: 5.4;
+  }
+  .gg-scene[data-active="false"] .artwork img {
+    object-position: 50% 42%;
+  }
+  .gg-scene[data-active="false"]:after {
+    background: #06050a83;
+  }
+  .gg-switch svg {
+    width: 32px;
+    height: 32px;
+    top: 50%;
+    transform: translateY(-50%);
+    right: 10px;
+    padding: 6px;
+  }
+  .gg-switch b {
+    font-size: 23px;
+    left: 16px;
+    bottom: 50%;
+    translate: 0 50%;
+  }
+  .gg-tag {
+    top: 14px;
+    left: 14px;
+    font-size: 12px;
+  }
+  .gg-caption {
+    bottom: 6%;
+    font-size: 13px;
+  }
+  .gg-caption h2 {
+    font-size: clamp(43px, 11vw, 65px);
+    margin: 5px 0;
+  }
+  .gg-buy {
+    margin-top: 14px;
+    font-size: 14px;
+    padding: 0 14px;
+    gap: 7px;
+    min-height: 46px;
+  }
+  .gg-head {
+    margin: 24px 0 12px;
+  }
+  .gg-tools {
+    gap: 6px;
+    font-size: 13px;
+  }
+  .gg-tools .gg-select,
+  .gg-stock {
+    padding: 0 10px;
+    gap: 4px;
+  }
+  .gg-entry {
+    grid-template-columns: 22% 1fr auto;
+    gap: 10px;
+    padding: 15px 0;
+  }
+  .gg-entry > svg {
+    display: none;
+  }
+  .gg-entry .artwork {
+    height: 96px;
+  }
+  .gg-info {
+    font-size: 12px;
+  }
+  .gg-info small {
+    font-size: 11px;
+  }
+  .gg-info strong {
+    font-size: 18px;
+  }
+  .gg-cost b {
+    font-size: 14px;
+  }
+  .gg-cost small {
+    font-size: 11px;
+  }
+  .gg .purchase {
+    display: block;
+  }
+  .gg .purchase .artwork {
+    height: 135px;
+  }
+  .gg .orderPanel {
+    padding: 18px;
+  }
+  .gg .orderScroll h2 {
+    font-size: 26px;
+  }
+  .gg .kicker {
+    min-height: 0;
+  }
+  .gg .primary {
+    padding: 0 12px;
+    font-size: 14px;
+  }
+  .gg dialog {
+    margin: auto auto 0;
+    width: 100%;
+  }
+}
+.g2 {
+  --tone: #151830;
+  --paper: #fdfdff;
+  --border: #dfe1ee;
+  --sub: #545572;
+  --action: #3731ce;
+  --button: #fff;
+  --curve: 26px;
+}
+.g2 .gg-logo {
+  font: italic 44px/1 var(--serif);
+  letter-spacing: -0.05em;
+  color: var(--action);
+}
+.g2 .gg-logo span {
+  width: 35px;
+  height: 35px;
+  border: 1px solid;
+  border-radius: 100%;
+}
+.g2 .gg-logo svg {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  translate: 5px -4px;
+}
+.g2 .gg-search {
+  background: #f0f1fa;
+}
+.g2 .gg-body {
+  display: grid;
+  grid-template-columns: 46% minmax(0, 1fr);
+  gap: 4vw;
+  align-items: start;
+}
+.g2 .gg-catalog:only-child {
+  grid-column: span 2;
+}
+.gg-orbit {
+  position: sticky;
+  top: 10px;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  text-align: center;
+  min-height: min(860px, calc(100dvh - 110px));
+  background:
+    radial-gradient(ellipse at 50% 28%, #c1ceff, transparent 56%),
+    linear-gradient(148deg, #eaf4ff, #ebe4ff 65%, #fff1ea);
+  border-radius: 34px;
+  padding: 36px 0 30px;
+  overflow: hidden;
+}
+.gg-cosmos {
+  position: relative;
+  width: min(68%, 43vh);
+  aspect-ratio: 1;
+  margin: 0 auto 28px;
+}
+.gg-disc,
+.gg-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 100%;
+}
+.gg-disc {
+  overflow: hidden;
+}
+.gg-disc .artwork {
+  height: 100%;
+}
+.gg-disc .vertical {
+  border-radius: 0;
+}
+.gg-disc .vertical img {
+  padding: 7%;
+}
+.gg-ring {
+  inset: -4%;
+  border: 1px solid #fff;
+}
+.gg-ring:before,
+.gg-ring:after {
+  content: "";
+  position: absolute;
+  inset: 21% -19%;
+  border: 1px solid #514fd196;
+  rotate: -31deg;
+  border-radius: 100%;
+}
+.gg-ring:after {
+  inset: 23% -17%;
+}
+.gg-ring i {
+  position: absolute;
+  width: 5%;
+  aspect-ratio: 1;
+  border-radius: 100%;
+  background: #3e38df;
+  right: 10%;
+  top: 15%;
+}
+.gg-ring i + i {
+  width: 3%;
+  left: 8%;
+  top: 78%;
+}
+.gg-cosmos > svg {
+  position: absolute;
+  bottom: 4%;
+  right: 1%;
+  height: 23%;
+  width: 23%;
+  color: white;
+  stroke-width: 0.8;
+}
+.gg-orbit-info {
+  width: 92%;
+  display: grid;
+  justify-items: center;
+}
+.gg-orbit-info p:first-child {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 750;
+  color: #39349a;
+}
+.gg-orbit h2 {
+  font: 400 clamp(42px, 4.5vw, 82px)/0.96 var(--serif);
+  letter-spacing: -0.04em;
+  max-width: 17ch;
+  margin: 13px 0 18px;
+  text-wrap: balance;
+}
+.gg-orbit-info p {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.gg-orbit-info .gg-buy {
+  margin-top: 20px;
+}
+.g2 .gg-head {
+  margin: 12px 0 24px;
+}
+.g2 .gg-head h1 {
+  font: 400 clamp(50px, 5.4vw, 92px)/1 var(--serif);
+  letter-spacing: -0.04em;
+}
+.g2 .gg-head sup {
+  font-family: "DM Sans Variable", sans-serif;
+}
+.g2 .gg-list {
+  display: block;
+}
+.g2 .gg-entry {
+  width: 100%;
+  grid-template-columns: 80px 1fr auto 38px;
+  padding: 18px 0;
+  gap: 18px;
+}
+.g2 .gg-entry .artwork {
+  height: 80px;
+  border-radius: 100%;
+}
+.g2 .gg-entry .vertical img {
+  padding: 6%;
+}
+.g2 .gg-entry svg {
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  padding: 9px;
+}
+.g2 .gg-info strong {
+  font-size: clamp(20px, 1.6vw, 28px);
+  font-weight: 600;
+}
+.g2 .gg-info small {
+  font-weight: 550;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+.g2 .gg-entry[data-preview="true"] svg {
+  background: var(--action);
+  color: white;
+}
+.g2 .gg-entry[data-preview="true"] strong {
+  color: var(--action);
+}
+.g2 .orderScroll h2 {
+  font: 400 44px/0.98 var(--serif);
+  letter-spacing: -0.03em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gg-disc {
+    animation: gg-reveal 0.38s cubic-bezier(0.2, 0.7, 0.24, 1);
+  }
+  @keyframes gg-reveal {
+    from {
+      clip-path: circle(28%);
+      transform: rotate(-4deg);
+    }
+    to {
+      clip-path: circle(51%);
+    }
+  }
+  .g2 .gg-entry strong,
+  .g2 .gg-entry svg {
+    transition:
+      background 0.18s,
+      color 0.18s;
+  }
+}
+@media (max-width: 1100px) {
+  .g2 .gg-body {
+    gap: 3vw;
+    grid-template-columns: 42% minmax(0, 1fr);
+  }
+  .g2 .gg-entry {
+    grid-template-columns: 64px 1fr auto;
+    gap: 10px;
+  }
+  .g2 .gg-entry svg {
+    display: none;
+  }
+  .g2 .gg-entry .artwork {
+    height: 64px;
+  }
+  .g2 .gg-info {
+    font-size: 13px;
+  }
+  .gg-cosmos {
+    width: min(70%, 40vh);
+  }
+}
+@media (max-width: 820px), (hover: none) and (max-width: 1024px) {
+  .g2 .gg-body {
+    display: block;
+  }
+  .gg-orbit {
+    position: relative;
+    top: 0;
+    min-height: 0;
+    padding: 26px 0;
+    border-radius: 24px;
+  }
+  .gg-cosmos {
+    width: min(52%, 240px);
+    margin-bottom: 20px;
+  }
+  .gg-orbit h2 {
+    font-size: clamp(34px, 9.4vw, 48px);
+    margin: 8px 0 10px;
+  }
+  .gg-orbit-info p {
+    font-size: 13px;
+  }
+  .gg-orbit-info p:first-child {
+    font-size: 10px;
+  }
+  .gg-orbit-info .gg-buy {
+    margin-top: 14px;
+  }
+  .g2 .gg-head {
+    margin: 21px 0 12px;
+  }
+  .g2 .gg-head h1 {
+    font-size: 44px;
+  }
+  .g2 .gg-body[data-filtering="true"] .gg-orbit {
+    display: none;
+  }
+  .g2 .gg-logo {
+    font-size: 36px;
+  }
+  .g2 .gg-logo span {
+    height: 30px;
+    width: 30px;
+  }
+  .g2 .gg-logo svg {
+    height: 29px;
+    width: 29px;
+  }
+  .g2 .gg-info strong {
+    font-size: 18px;
+  }
+  .g2 .orderScroll h2 {
+    font-size: 34px;
+  }
+}
+
+.gg .purchase .artwork img {
+  object-position: center 36%;
+}
+.gg .purchase .print {
+  font-size: min(18cqw, 54px);
+}
+.gg-scene[data-active="true"] .gg-caption {
+  width: min(90%, 820px);
+}
+@media (min-width: 761px) and (max-width: 900px) {
+  .gg-switch b {
+    font-size: 24px;
+    left: 12px;
+  }
+}
+@media (min-width: 821px) and (max-height: 820px) {
+  .gg-orbit {
+    padding: 24px 0;
+    min-height: 0;
+  }
+  .gg-orbit h2 {
+    font-size: clamp(38px, 6.6vh, 56px);
+    margin: 9px 0 12px;
+  }
+  .gg-cosmos {
+    width: min(62%, 38vh);
+    margin-bottom: 20px;
+  }
+}
+@media (max-height: 610px) {
+  .gg-orbit {
+    position: relative;
+    top: 0;
+  }
+}
+@media (max-width: 760px) {
+  .gg .purchase .artwork:not(.vertical) img {
+    object-position: 50% 25%;
+  }
+  .gg dialog {
+    border-radius: 20px 20px 0 0;
+  }
+  .gg-switch:hover svg {
+    transform: translateY(-50%);
+  }
+}
+@media (max-width: 365px) {
+  .gg-tools {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .gg-tools .gg-select,
+  .gg-stock {
+    padding: 0 6px;
+  }
+  .gg .gg-buy {
+    font-size: 13px;
+    padding: 0 11px;
+  }
+}

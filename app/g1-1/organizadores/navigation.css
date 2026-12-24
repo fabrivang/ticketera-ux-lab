@@ -1,0 +1,25 @@
+/* Use Prisma navigation in place of the demo's lab and E3 links. */
+.pr-organizers .promoters header a {
+  display: none;
+}
+.pr-organizers .promoters header {
+  justify-content: flex-end;
+  height: 72px;
+  padding: 0;
+}
+.pr-organizers nav {
+  position: relative;
+}
+.pr-organizers nav a {
+  position: absolute;
+  top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-weight: 650;
+}
+.pr-organizers:has(main:lang(es)) nav span:lang(en),
+.pr-organizers:has(main:lang(en)) nav span:lang(es) {
+  display: none;
+}

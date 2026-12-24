@@ -1,0 +1,178 @@
+.promoters header {
+  border-bottom: 1px solid var(--line);
+}
+.pitch,
+.steps {
+  display: grid;
+  gap: 40px;
+  align-items: center;
+  grid-template-columns: 0.9fr 1.1fr;
+  margin-top: 56px;
+}
+.pitch h1 {
+  font-size: clamp(44px, 4.6vw, 70px);
+  letter-spacing: -0.065em;
+  line-height: 1;
+  margin: 18px 0;
+}
+.pitch em,
+.steps svg {
+  color: var(--accent);
+  font-style: normal;
+}
+.pitch p,
+.steps p {
+  font-size: 18px;
+  color: var(--muted);
+  margin: 12px 0 22px;
+}
+.pitch .primary {
+  min-height: 50px;
+  font-size: 16px;
+}
+.pitch figure {
+  position: relative;
+  container-type: inline-size;
+  background: var(--soft);
+  border-radius: 28px;
+  aspect-ratio: 1.22;
+}
+.pitch figure > div {
+  position: absolute;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 3cqw;
+  box-shadow: 0 2cqw 6cqw #19397415;
+  display: flex;
+  flex-direction: column;
+  font-size: 2.6cqw;
+}
+.pitch figure span {
+  color: var(--muted);
+  display: block;
+  font-size: 2.5cqw;
+}
+.pitch .dashboard {
+  width: 66%;
+  top: 9%;
+  left: 6%;
+  padding: 4cqw;
+}
+.dashboard strong {
+  font-size: 4cqw;
+  margin-bottom: 4cqw;
+}
+.dashboard b {
+  font-size: 3.6cqw;
+}
+.sales {
+  display: flex;
+  align-items: flex-end;
+  gap: 2cqw;
+  color: var(--muted);
+  text-align: center;
+  margin-bottom: 3cqw;
+  padding-top: 2cqw;
+}
+.sales i {
+  display: block;
+  max-height: 15cqw;
+  width: 4.5cqw;
+  border-radius: 1cqw;
+  background: #94b2ff;
+}
+.sales div:last-child i {
+  background: var(--accent);
+}
+.pitch .sampleTicket {
+  right: 6%;
+  top: 22%;
+  width: 34%;
+  padding: 1.6cqw;
+  text-align: center;
+  transform: rotate(7deg);
+}
+.sampleTicket img {
+  border-radius: 2cqw;
+  margin-bottom: 2cqw;
+  height: 16cqw;
+  object-fit: cover;
+}
+.sampleTicket svg {
+  width: 14cqw;
+  height: 14cqw;
+  margin: 2cqw auto;
+}
+.pitch .scanner {
+  left: 19%;
+  bottom: 12%;
+  flex-direction: row;
+  align-items: center;
+  gap: 2cqw;
+  padding: 2cqw 5cqw;
+  background: var(--ink);
+  color: white;
+}
+.scanner svg {
+  width: 4.5cqw;
+  color: #83f1c0;
+}
+.pitch .scanner span {
+  color: white;
+}
+.pitch figcaption {
+  position: absolute;
+  bottom: 3%;
+  width: 100%;
+  text-align: center;
+  font-size: max(12px, 2.3cqw);
+  color: var(--muted);
+}
+.steps {
+  grid-template-columns: repeat(3, 1fr);
+  align-items: start;
+  margin-top: 72px;
+}
+.steps > div {
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+}
+.steps h2 {
+  font-size: 26px;
+  margin-top: 18px;
+}
+.steps p {
+  font-size: 16px;
+  margin-bottom: 0;
+}
+.promoters footer {
+  line-height: 2;
+  margin-top: 36px;
+}
+.promoters select {
+  margin-bottom: 18px;
+  max-width: 100%;
+}
+@media (max-width: 820px) {
+  .promoters header a:not(.labBrand) {
+    order: 0;
+    margin: 0;
+  }
+  .pitch,
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: 32px;
+  }
+  .pitch figure {
+    max-width: 540px;
+    width: 100%;
+    margin: auto;
+  }
+  .pitch h1 {
+    font-size: clamp(40px, 10vw, 58px);
+  }
+  .sales i {
+    max-height: 14cqw;
+  }
+}

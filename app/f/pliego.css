@@ -1,0 +1,958 @@
+.pliego {
+  --paper: #f7f5ee;
+  --ink: #1e1c19;
+  --rule: #d5d2c8;
+  --pop: #ff512a;
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100dvh;
+  font-size: 15px;
+  padding-bottom: 85px;
+}
+.pf-shell {
+  width: min(1340px, 92%);
+  margin: auto;
+}
+.pliego
+  :where(
+    button,
+    label,
+    a,
+    .pf-line,
+    .pf-top,
+    .pf-tools,
+    .pf-controls,
+    .pf-controls > div,
+    .pf-count,
+    .pf-intro,
+    .pf-price,
+    footer,
+    .pf-checkout,
+    .pf-success
+  ) {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.pliego :is(button, a, label) {
+  font-weight: 650;
+  justify-content: center;
+}
+.pliego button {
+  min-height: 44px;
+}
+.pliego header {
+  gap: 32px;
+  height: 90px;
+  border-bottom: 1px solid var(--rule);
+}
+.pliego .pf-logo {
+  font-size: 36px;
+  letter-spacing: -0.075em;
+  font-weight: 900;
+  margin-right: auto;
+  line-height: 1;
+}
+.pf-logo span {
+  width: 37px;
+  height: 35px;
+  background: var(--pop);
+  transform: skew(-14deg);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 24%,
+    0 24%,
+    0 38%,
+    82% 38%,
+    82% 62%,
+    0 62%,
+    0 76%,
+    54% 76%,
+    54% 100%,
+    0 100%
+  );
+}
+.pf-search {
+  border: 1px solid var(--rule);
+  border-radius: 40px;
+  padding: 0 17px;
+  height: 46px;
+  width: min(32vw, 390px);
+}
+.pf-search input {
+  flex: 1;
+  font-weight: 500;
+}
+.pf-select {
+  position: relative;
+  min-height: 44px;
+  white-space: nowrap;
+}
+.pf-select select {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+}
+.pliego :is(.pf-search, .pf-select):focus-within,
+.pliego :focus-visible {
+  outline: 3px solid #7b329c;
+  outline-offset: 3px;
+}
+.pliego .pf-dark,
+.pliego .pf-tray {
+  background: var(--ink);
+  color: white;
+  padding: 0 20px;
+  border-radius: 30px;
+  font-weight: 650;
+}
+.pf-dark span {
+  background: white;
+  color: var(--ink);
+  border-radius: 20px;
+  min-width: 21px;
+}
+.pliego .pf-intro {
+  justify-content: space-between;
+  margin: 42px 0 30px;
+  flex-wrap: wrap;
+}
+.pf-intro h1 {
+  font-size: clamp(65px, 7.3vw, 112px);
+  letter-spacing: -0.08em;
+  line-height: 1;
+  font-weight: 650;
+}
+.pf-intro em {
+  font: italic 1.1em/0.93 var(--serif);
+  letter-spacing: -0.057em;
+}
+.pliego .pf-controls {
+  background: white;
+  border: 1px solid var(--rule);
+  border-radius: 50px;
+  padding: 7px 21px;
+  gap: 15px;
+  font-weight: 600;
+}
+.pf-controls label {
+  padding-left: 17px;
+  border-left: 1px solid var(--rule);
+}
+.pliego .pf-count {
+  gap: 2px;
+}
+.pf-count button {
+  width: 40px;
+  position: relative;
+  isolation: isolate;
+}
+.pf-count button:before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  background: var(--paper);
+  width: 32px;
+  height: 32px;
+  border-radius: 100%;
+}
+.pf-count b {
+  text-align: center;
+  min-width: 1.2em;
+  font-variant-numeric: tabular-nums;
+}
+.pliego .pf-tools {
+  gap: 25px;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+.pf-tools div {
+  margin-right: auto;
+  color: #545049;
+}
+.pf-tools b {
+  color: var(--ink);
+}
+.pf-tools label {
+  cursor: pointer;
+  min-height: 44px;
+}
+.pf-tools input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--ink);
+}
+.pf-wall {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 30px 19px;
+}
+.pf-wall article {
+  position: relative;
+  min-width: 0;
+}
+.pf-wall article[data-feature="true"] {
+  grid-column: span 2;
+}
+.pliego .pf-card {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: start;
+  gap: 0;
+  text-align: left;
+  border-radius: 15px;
+  box-shadow: 0 2px 4px #3826070d;
+}
+.pf-art {
+  display: block;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #292323;
+  border-radius: 14px 14px 0 0;
+}
+.pf-wall .pf-art {
+  height: clamp(315px, 27.7vw, 408px);
+  container-type: inline-size;
+}
+.pf-art img {
+  object-fit: cover;
+}
+.pf-art[data-kind="Fiesta"] {
+  background: #291347;
+}
+.pf-art[data-kind="Fiesta"] img {
+  object-fit: contain;
+}
+.pf-art[data-kind="Teatro"] img {
+  object-position: center 37%;
+}
+.pf-art[data-kind="Música"]:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(45deg, #061615bb, transparent 68%);
+  z-index: 0;
+}
+.pf-promo,
+.pf-rio,
+.pf-seal {
+  position: absolute;
+  z-index: 1;
+  color: white;
+}
+.pf-promo {
+  top: 18px;
+  left: 20px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  font-size: 12px;
+  background: #181815cf;
+  padding: 5px 10px;
+  border-radius: 40px;
+}
+.pf-rio {
+  bottom: 9%;
+  left: 5%;
+  font-size: 15cqw;
+  line-height: 0.78;
+  letter-spacing: -0.075em;
+  font-weight: 750;
+}
+.pf-rio i {
+  font: italic 1.23em/0.75 var(--serif);
+}
+.pf-seal {
+  bottom: 8%;
+  right: 5%;
+  width: 13%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  rotate: 14deg;
+}
+.pf-seal:before,
+.pf-seal:after {
+  content: "";
+  position: absolute;
+  inset: 5%;
+  background: var(--pop);
+  z-index: -1;
+  clip-path: polygon(
+    0 36%,
+    20% 30%,
+    13% 10%,
+    37% 15%,
+    50% 0,
+    63% 15%,
+    87% 10%,
+    80% 30%,
+    100% 36%,
+    88% 50%,
+    100% 64%,
+    80% 70%,
+    87% 90%,
+    63% 85%,
+    50% 100%,
+    37% 85%,
+    13% 90%,
+    20% 70%,
+    0 64%,
+    12% 50%
+  );
+}
+.pf-seal:after {
+  rotate: 45deg;
+}
+.pf-seal svg {
+  width: 45%;
+}
+.pf-print {
+  position: absolute;
+  inset: 0;
+  background: #ffd0e4;
+  color: #153c2d;
+  display: flex;
+  flex-direction: column;
+  font-size: 30cqw;
+  line-height: 0.78;
+  padding: 10% 7%;
+  font-weight: 800;
+  letter-spacing: -0.09em;
+}
+.pf-print i {
+  font: italic 1.05em/0.9 var(--serif);
+  letter-spacing: -0.06em;
+  z-index: 1;
+}
+.pf-flower {
+  position: absolute;
+  inset: 53% 0 auto 3%;
+  width: 94%;
+  aspect-ratio: 1;
+  rotate: -11deg;
+}
+.pf-flower span {
+  position: absolute;
+  inset: 0 43% 50%;
+  border-radius: 100% 100% 0 0;
+  background: #13563d;
+  transform-origin: bottom;
+}
+.pf-flower:after {
+  content: "";
+  position: absolute;
+  inset: 39%;
+  background: #ff6134;
+  border-radius: 100%;
+}
+.pf-stub {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #5d5953;
+  background: white;
+  padding: 18px 19px 15px;
+  border-radius: 0 0 14px 14px;
+  position: relative;
+  border: 1px solid #e8e5de;
+  border-top: 0;
+}
+.pf-stub:before,
+.pf-stub:after {
+  content: "";
+  position: absolute;
+  top: -9px;
+  background: var(--paper);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  left: -10px;
+}
+.pf-stub:after {
+  left: auto;
+  right: -10px;
+}
+.pf-stub strong {
+  font-size: clamp(21px, 1.8vw, 28px);
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+  margin: 3px 36px 3px 0;
+  color: var(--ink);
+}
+.pf-date {
+  color: #b33112;
+  text-transform: uppercase;
+  font-weight: 750;
+  font-size: 13px;
+  letter-spacing: 0.035em;
+  padding-right: 32px;
+}
+.pliego .pf-price {
+  margin-top: auto;
+  padding-top: 21px;
+  position: relative;
+  font-size: 13px;
+}
+.pf-price:before {
+  content: "";
+  position: absolute;
+  inset: 10px 0 auto;
+  border-top: 1px dashed var(--rule);
+}
+.pf-price b {
+  font-size: 20px;
+  color: var(--ink);
+  margin-right: auto;
+  letter-spacing: -0.04em;
+}
+.pliego .pf-pin,
+.pliego .pf-icon {
+  background: var(--paper);
+  border-radius: 100%;
+  width: 44px;
+  flex-shrink: 0;
+}
+.pliego .pf-pin {
+  position: absolute;
+  top: calc(clamp(315px, 27.7vw, 408px) + 9px);
+  right: 10px;
+  background: white;
+  border: 1px solid var(--rule);
+}
+.pliego .pf-pin[aria-pressed="true"] {
+  color: white;
+  background: var(--ink);
+}
+.pliego .pf-tray {
+  position: fixed;
+  z-index: 2;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 20px 10px 12px;
+  white-space: nowrap;
+  box-shadow: 0 5px 20px #0002;
+}
+.pf-tray .pf-art {
+  width: 33px;
+  height: 40px;
+  border: 1px solid white;
+  border-radius: 5px;
+  rotate: -7deg;
+}
+.pf-tray .pf-art + .pf-art {
+  margin-left: -19px;
+  rotate: 7deg;
+}
+.pliego footer {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.pf-empty {
+  text-align: center;
+  padding: 70px 0;
+}
+.pf-empty button {
+  margin: 20px auto;
+}
+.pliego dialog {
+  width: min(520px, 100%);
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0 0 0 auto;
+  border-radius: 0;
+  background: var(--paper);
+  overscroll-behavior: contain;
+}
+.pliego dialog.pf-wide {
+  width: min(700px, 100%);
+}
+.pf-sheet {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 300px;
+}
+.pliego .pf-top,
+.pliego .pf-checkout,
+.pliego .pf-line {
+  justify-content: space-between;
+  padding: 20px 28px;
+  background: white;
+}
+.pf-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 28px;
+}
+.pliego h2 {
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+}
+.pf-about {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  margin: 22px 0;
+}
+.pf-about .pf-art {
+  width: 28%;
+  flex: none;
+  aspect-ratio: 5/7;
+  border-radius: 9px;
+}
+.pliego :is(.pf-about, .pf-tray, .pf-duo) .pf-art {
+  container-type: inline-size;
+}
+.pliego :is(.pf-about, .pf-tray, .pf-duo) :is(.pf-rio, .pf-promo, .pf-seal) {
+  display: none;
+}
+.pliego .pf-duo .pf-art[data-kind="Taller"] {
+  container-type: size;
+}
+.pf-duo .pf-art[data-kind="Taller"] .pf-print {
+  font-size: min(19cqw, 25cqh);
+  padding-top: 12cqh;
+}
+.pf-duo .pf-flower {
+  width: 60cqw;
+  top: 47%;
+  left: 47%;
+}
+.pf-content p,
+.pf-content small {
+  color: #58554e;
+  margin: 4px 0;
+}
+.pf-content small {
+  display: block;
+}
+.pf-content fieldset {
+  margin-top: 22px;
+}
+.pf-content legend {
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.pliego fieldset button {
+  display: inline-flex;
+  padding: 8px 12px;
+  border: 1px solid var(--rule);
+  margin: 3px 6px 3px 0;
+  border-radius: 10px;
+}
+.pliego fieldset [aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+}
+.pliego .pf-line {
+  border-radius: 12px;
+  padding: 14px;
+  margin: 22px 0;
+  font-weight: 650;
+}
+.pliego .pf-edit {
+  text-decoration: underline;
+}
+.pf-checkout strong,
+.pf-margin {
+  display: block;
+}
+.pf-margin {
+  color: #246343;
+  font-size: 14px;
+}
+.pf-margin[data-over="true"] {
+  color: #a03115;
+}
+.pf-checkout strong {
+  font-size: 22px;
+}
+.pf-duo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.pf-duo section {
+  display: grid;
+  grid-row: span 7;
+  grid-template-rows: subgrid;
+  position: relative;
+  gap: 10px;
+}
+.pf-duo .pf-art {
+  height: 200px;
+  border-radius: 12px;
+}
+.pf-duo .pf-icon {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+}
+.pf-duo h3 {
+  font-size: 23px;
+  line-height: 1.1;
+  font-weight: 680;
+  letter-spacing: -0.045em;
+}
+.pf-duo p {
+  margin: 0;
+}
+.pf-duo b {
+  font-size: 23px;
+}
+.pf-add {
+  padding: 20px 10px;
+  flex-direction: column;
+  border: 1px dashed #928c82;
+  border-radius: 12px;
+  min-height: 160px !important;
+  grid-row: span 7;
+}
+.pf-add:first-child {
+  grid-column: span 2;
+}
+.pf-content .pf-gap {
+  text-align: center;
+  margin-top: 20px;
+}
+.pf-wide .pf-line {
+  margin-top: 0;
+}
+@media (hover: hover) {
+  .pliego .pf-dark:hover,
+  .pliego .pf-tray:hover {
+    background: #453d36;
+  }
+  .pf-card:hover strong {
+    color: #b33112;
+  }
+  .pf-pin:hover,
+  .pf-count button:hover:before {
+    background: #ffd0ba;
+  }
+}
+@media (max-width: 1090px) {
+  .pf-wall {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .pliego header {
+    gap: 16px;
+  }
+  .pliego .pf-intro {
+    margin: 25px 0 10px;
+  }
+}
+@media (max-width: 870px) {
+  .pf-wall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pliego header {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 15px 0;
+  }
+  .pliego .pf-search {
+    order: 5;
+    width: 100%;
+  }
+  .pliego .pf-intro {
+    gap: 20px;
+  }
+}
+@media (max-width: 600px) {
+  .pf-wall {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .pf-wall article[data-feature="true"] {
+    grid-column: auto;
+  }
+  .pliego header {
+    gap: 12px 8px;
+    font-size: 13px;
+  }
+  .pliego .pf-logo {
+    font-size: 28px;
+    gap: 6px;
+  }
+  .pf-logo span {
+    width: 28px;
+    height: 28px;
+  }
+  .pliego .pf-dark {
+    padding: 0 14px;
+  }
+  .pliego header .pf-select {
+    order: 6;
+    max-width: 43%;
+  }
+  .pliego header .pf-search {
+    flex: 1;
+    width: auto;
+    padding: 0 9px;
+    height: 44px;
+  }
+  .pf-search input {
+    font-size: 16px;
+  }
+  .pf-intro h1 {
+    font-size: 12.3vw;
+  }
+  .pliego .pf-controls {
+    width: 100%;
+    padding: 3px 10px;
+    gap: 5px;
+    font-size: 14px;
+    justify-content: space-between;
+  }
+  .pf-controls label {
+    padding-left: 10px;
+    gap: 5px;
+  }
+  .pf-controls svg:not(.pf-count svg) {
+    display: none;
+  }
+  .pliego .pf-controls > div {
+    gap: 3px;
+  }
+  .pliego .pf-tools {
+    flex-wrap: wrap;
+    gap: 0 10px;
+    font-size: 13px;
+    justify-content: space-between;
+    margin: 15px 0 3px;
+  }
+  .pf-tools div {
+    width: 100%;
+  }
+  .pf-tools label {
+    margin-right: auto;
+  }
+  .pf-wall .pf-art {
+    height: 65vw;
+  }
+  .pf-wall .pf-art[data-kind="Fiesta"] {
+    height: 110vw;
+  }
+  .pliego .pf-pin {
+    top: calc(65vw + 9px);
+  }
+  .pliego article:has([data-kind="Fiesta"]) .pf-pin {
+    top: calc(110vw + 9px);
+  }
+  .pf-print {
+    font-size: 20cqw;
+  }
+  .pf-flower {
+    width: 66%;
+    left: 40%;
+    top: 58%;
+  }
+  .pf-about {
+    gap: 10px;
+    font-size: 14px;
+  }
+  .pliego .pf-top,
+  .pliego .pf-checkout,
+  .pf-content {
+    padding: 14px;
+  }
+  .pf-checkout strong {
+    font-size: 18px;
+  }
+  .pf-checkout {
+    flex-wrap: wrap;
+  }
+  .pf-duo {
+    gap: 10px;
+    font-size: 14px;
+  }
+  .pf-duo h3,
+  .pf-duo b {
+    font-size: 18px;
+  }
+  .pf-duo .pf-art {
+    height: 140px;
+  }
+  .pf-duo .pf-dark {
+    padding: 0 6px;
+  }
+  .pf-content .pf-line {
+    padding: 9px;
+    font-size: 14px;
+  }
+  .pliego footer {
+    justify-content: center;
+  }
+}
+@media (max-width: 370px) {
+  .pliego .pf-controls {
+    font-size: 13px;
+    padding: 2px 6px;
+  }
+  .pf-controls .pf-count button {
+    width: 30px;
+  }
+  .pliego .pf-controls label {
+    padding-left: 6px;
+  }
+  .pliego header .pf-select svg:first-child {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes pf-enter {
+    from {
+      transform: translateY(10px);
+    }
+  }
+  @keyframes pf-slide {
+    from {
+      transform: translateX(40px);
+    }
+  }
+  @keyframes pf-press {
+    from {
+      transform: translateY(4px);
+    }
+  }
+  .pf-wall article {
+    animation: pf-enter 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+  .pf-wall article:nth-child(2) {
+    animation-delay: 40ms;
+  }
+  .pf-wall article:nth-child(3) {
+    animation-delay: 80ms;
+  }
+  .pliego dialog {
+    animation: pf-slide 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .pf-price b,
+  .pf-tray span:not(.pf-art) {
+    animation: pf-press 0.16s ease-out;
+  }
+  .pf-pin,
+  .pf-card,
+  .pf-tray .pf-art {
+    transition:
+      rotate 0.18s ease-out,
+      translate 0.18s ease-out;
+  }
+  .pf-pin[aria-pressed="true"] {
+    rotate: 8deg;
+  }
+  @media (hover: hover) {
+    .pf-card:hover {
+      translate: 0 -4px;
+    }
+    .pf-tray:hover .pf-art {
+      rotate: -14deg;
+    }
+  }
+}
+.pf-wall .pf-card {
+  overflow: hidden;
+}
+.pf-card .pf-art {
+  width: 100%;
+  flex: none;
+}
+.pf-card .pf-stub {
+  width: 100%;
+}
+
+.pf-art[data-kind="Taller"] .pf-print {
+  font-size: min(28cqw, 90px);
+}
+.pf-duo section,
+.pf-about > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.pliego .pf-pin {
+  scroll-margin-block: 95px;
+}
+.pliego dialog::backdrop {
+  background: #19161266;
+}
+@media (max-width: 600px) {
+  .pliego .pf-controls .pf-select svg:last-of-type {
+    display: block;
+  }
+  .pliego .pf-intro {
+    gap: 16px;
+  }
+}
+@media (max-width: 370px) {
+  .pliego .pf-controls .pf-select svg:last-of-type {
+    display: none;
+  }
+}
+.pf-wall .pf-art[data-kind="Taller"] {
+  container-type: size;
+}
+.pf-wall .pf-art[data-kind="Taller"] .pf-print {
+  font-size: min(28cqw, 21cqh);
+  padding-top: min(10cqw, 8cqh);
+}
+.pf-wall .pf-art[data-kind="Taller"] .pf-flower {
+  width: min(94cqw, 80cqh);
+  left: auto;
+  right: 4%;
+}
+.pf-wall .pf-art[data-kind="Música"] .pf-rio {
+  font-size: min(15cqw, 92px);
+}
+.pf-price {
+  flex-wrap: wrap;
+}
+.pf-intro em {
+  margin-left: 0.04em;
+}
+@media (max-width: 600px) {
+  .pliego header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .pliego header .pf-select {
+    max-width: none;
+    justify-self: end;
+  }
+  .pliego .pf-search {
+    min-width: 0;
+  }
+  .pf-search input {
+    width: 100%;
+    font-size: 16px;
+  }
+  .pf-search svg {
+    flex: none;
+  }
+  .pf-wall .pf-art[data-kind="Taller"] .pf-flower {
+    top: 20%;
+    right: -14%;
+  }
+}
+@media (max-width: 370px) {
+  .pliego header .pf-search input {
+    font-size: 16px;
+  }
+  .pliego header .pf-search svg {
+    display: none;
+  }
+}
