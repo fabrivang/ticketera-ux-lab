@@ -107,7 +107,7 @@
 .e3 dialog {
   height: fit-content;
   padding: 0;
-  overflow: hidden;
+  overflow: auto;
 }
 .e3 .totalBar {
   flex: none;
