@@ -74,7 +74,16 @@ const assert = require("node:assert/strict");
         await el("input").fill("guemes");
         assert.equal(await el(".card").count(), 1);
         await el("select").first().selectOption("Música");
-        await click(".empty button");
+        await el(".empty button").press("Enter");
+        assert(
+          await el(".list").evaluate((node) => node === document.activeElement),
+        );
+        await page.keyboard.press("Tab");
+        assert(
+          await el(".card")
+            .first()
+            .evaluate((node) => node === document.activeElement),
+        );
         for (const status of ["Agotado", "Próxima venta"]) {
           await el("select").last().selectOption(status);
           await click(".card");

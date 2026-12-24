@@ -1,7 +1,7 @@
 "use client";
 import { flushSync } from "react-dom";
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   Search,
   ArrowUpRight,
@@ -151,11 +151,13 @@ export default function Catalog({ mode }: { mode: Concept }) {
       ).includes(normalize(query)),
   );
   function reset() {
+    results.current?.focus();
     setQuery("");
     setStatus("");
     setCategory("");
     setDay("");
   }
+  const results = useRef<HTMLDivElement>(null);
   const compact = mode === "c";
   const filters = (
     <div className="filters">
@@ -241,7 +243,13 @@ export default function Catalog({ mode }: { mode: Concept }) {
               !compact && <span>Enero 2027</span>
             )}
           </div>
-          <div className="list">
+          <div
+            className="list"
+            role="group"
+            aria-label="Eventos"
+            tabIndex={-1}
+            ref={results}
+          >
             {filtered.map((show) => (
               <button
                 key={show.title}
